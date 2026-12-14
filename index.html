@@ -6,6 +6,9 @@
 <title>cfarfan.github.io · Crash courses as animated lessons</title>
 <meta name="description" content="Short crash courses where every idea is a diagram that moves: the Forward Deployed Engineer roadmap and the Blind 75 coding-interview problems.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/pixel-font.css">
+<script>/* saved theme before first paint (shared with the course sites) */ try { var th = localStorage.getItem('fr.theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
+<script src="i18n.js"></script>
 </head>
 <body>
 <!-- The hub for the course sites. Each course is its own repo and GitHub Pages site, built with the same engine
@@ -14,24 +17,28 @@
   <section class="land-hero grain"><div class="land-wrap">
     <header class="land-nav">
       <a class="land-brand" href="./"><i>CF</i>cfarfan.github.io</a>
-      <nav class="land-links" aria-label="Sections">
-        <a href="#courses">Courses</a>
-        <a href="#how">How it works</a>
+      <nav class="land-links" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+        <a href="#courses" data-i18n="nav.courses">Courses</a>
+        <a href="#how" data-i18n="nav.how">How it works</a>
         <a href="https://github.com/cfarfan" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
+      <div class="land-tools">
+        <label><span class="sr-only" data-i18n="language">Language</span><select id="lang"></select></label>
+        <button type="button" class="lghost" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Light</span></button>
+      </div>
     </header>
     <div class="land-hero-grid">
       <div>
-        <span class="land-kicker"><b></b>2 courses · 153 animated lessons</span>
-        <h1>Crash courses you can watch move</h1>
-        <p class="land-lede">Short lessons for busy, easily distracted brains. Every idea is a diagram that moves step by step,
+        <span class="land-kicker"><b></b><span data-i18n="hero.kicker">2 courses · 153 animated lessons</span></span>
+        <h1 data-i18n="hero.title">Crash courses you can watch move</h1>
+        <p class="land-lede" data-i18n="hero.lede">Short lessons for busy, easily distracted brains. Every idea is a diagram that moves step by step,
           you set the pace, and a quick check closes each lesson. Free, no sign-up, and it works offline.</p>
         <div class="land-cta">
-          <a class="lbtn c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/">FDE roadmap →</a>
+          <a class="lbtn c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/" data-i18n="hero.fde">FDE roadmap →</a>
           <a class="lbtn c-b75" href="https://cfarfan.github.io/blind75-lessons/">Blind 75 →</a>
         </div>
       </div>
-      <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="Two blocks, a yellow one marked FDE and a blue one marked B75, next to a star">
+      <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="Two blocks, a yellow one marked FDE and a blue one marked B75, next to a star" data-i18n-attr="aria-label:hero.art">
         <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
         <g class="cube c-fde" transform="translate(120 -10) scale(1.55)">
           <path class="o top" d="M50 200 L130 178 L158 162 L78 184 Z"/>
@@ -52,48 +59,46 @@
   </div></section>
 
   <section class="land-dark" id="courses"><div class="land-wrap">
-    <h2>Pick a course</h2>
-    <p class="land-sub">Each course is its own site with its own color. Your progress is saved in your browser, per course.</p>
+    <h2 data-i18n="courses.title">Pick a course</h2>
+    <p class="land-sub" data-i18n="courses.lede">Each course is its own site with its own color. Your progress is saved in your browser, per course.</p>
     <div class="courses">
       <a class="course c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/">
-        <div class="course-top"><span class="course-badge">FDE</span><span class="course-tag">AI engineering</span></div>
-        <h3>Forward Deployed Engineer</h3>
-        <p>What an FDE really does: ship AI inside a customer's real systems, data and workflows. From the first customer
+        <div class="course-top"><span class="course-badge">FDE</span><span class="course-tag" data-i18n="fde.tag">AI engineering</span></div>
+        <h3 data-i18n="fde.name">Forward Deployed Engineer</h3>
+        <p data-i18n="fde.desc">What an FDE really does: ship AI inside a customer's real systems, data and workflows. From the first customer
           meeting to RAG, agents, evals, security and voice.</p>
-        <ul class="course-stats"><li><b>78</b> lessons</li><li><b>15</b> steps</li><li><b>15</b> languages</li></ul>
-        <span class="lbtn sm">Open the FDE roadmap →</span>
+        <ul class="course-stats"><li><b>78</b> <span data-i18n="stat.lessons">lessons</span></li><li><b>15</b> <span data-i18n="stat.steps">steps</span></li><li><b>15</b> <span data-i18n="stat.langs">languages</span></li></ul>
+        <span class="lbtn sm" data-i18n="fde.open">Open the FDE roadmap →</span>
       </a>
       <a class="course c-b75" href="https://cfarfan.github.io/blind75-lessons/">
-        <div class="course-top"><span class="course-badge">B75</span><span class="course-tag">Coding interviews</span></div>
+        <div class="course-top"><span class="course-badge">B75</span><span class="course-tag" data-i18n="b75.tag">Coding interviews</span></div>
         <h3>Blind 75</h3>
-        <p>The 75 classic interview problems, grouped into 13 patterns. Watch each solution run next to its code in
+        <p data-i18n="b75.desc">The 75 classic interview problems, grouped into 13 patterns. Watch each solution run next to its code in
           Python, TypeScript, JavaScript and Java, then write it yourself.</p>
-        <ul class="course-stats"><li><b>75</b> problems</li><li><b>13</b> patterns</li><li><b>4</b> code languages</li></ul>
-        <span class="lbtn sm">Open Blind 75 →</span>
+        <ul class="course-stats"><li><b>75</b> <span data-i18n="stat.problems">problems</span></li><li><b>13</b> <span data-i18n="stat.patterns">patterns</span></li><li><b>4</b> <span data-i18n="stat.codeLangs">code languages</span></li></ul>
+        <span class="lbtn sm" data-i18n="b75.open">Open Blind 75 →</span>
       </a>
     </div>
   </div></section>
 
   <section class="land-how grain" id="how"><div class="land-wrap">
-    <h2>How a lesson works</h2>
-    <p class="land-sub">No video to sit through. One idea per lesson, four to seven short screens, about five minutes.</p>
+    <h2 data-i18n="how.title">How a lesson works</h2>
+    <p class="land-sub" data-i18n="how.lede">No video to sit through. One idea per lesson, four to seven short screens, about five minutes.</p>
     <div class="land-how-grid">
       <div class="land-how-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="k">01</span>
-        <h3>Watch it move</h3><p>Each lesson is a live diagram: requests travel between systems, or array cells light up while the matching code lines glow.</p></div>
+        <h3 data-i18n="how.1.t">Watch it move</h3><p data-i18n="how.1.d">Each lesson is a live diagram: requests travel between systems, or array cells light up while the matching code lines glow.</p></div>
       <div class="land-how-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg></span><span class="k">02</span>
-        <h3>Step through it</h3><p>Go one step at a time with ← and →. Every step says what just happened and why it matters.</p></div>
+        <h3 data-i18n="how.2.t">Step through it</h3><p data-i18n="how.2.d">Go one step at a time with ← and →. Every step says what just happened and why it matters.</p></div>
       <div class="land-how-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></span><span class="k">03</span>
-        <h3>Check yourself</h3><p>A quick question closes every lesson, and the next one is one click away.</p></div>
+        <h3 data-i18n="how.3.t">Check yourself</h3><p data-i18n="how.3.d">A quick question closes every lesson, and the next one is one click away.</p></div>
     </div>
   </div></section>
 
   <footer class="land-foot"><div class="land-wrap">
-    <p>Lessons, diagrams and code are original. The FDE course follows the
-      <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a>
-      by Amit Shekhar / Outcome School (Apache-2.0); Blind 75 follows the
-      <a href="https://leetcode.com/problem-list/oizxjoit/" target="_blank" rel="noopener">Blind 75 list</a> on LeetCode.</p>
+    <p data-i18n-html="foot.credit"></p>
     <p><a href="https://github.com/cfarfan" target="_blank" rel="noopener">github.com/cfarfan</a></p>
   </div></footer>
 </div>
+<script src="hub.js"></script>
 </body>
 </html>
