@@ -3,13 +3,11 @@
 :root {
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Archivo Black", "Arial Black", "Helvetica Neue", Inter, "Noto Sans", system-ui, sans-serif;
-  --hero: #f3eddf; --hero-2: #fffaf0; --hero-3: #e4dcc6; --hero-ink: #141414;
+  --hero: #f7e52a; --hero-2: #fff6a3; --hero-3: #ecd40c; --hero-ink: #141414;   /* the site's main yellow, as on the course landings; light and dark */
   --deep: #121215; --deep-ink: #f5f4ee;
   --fde: #f7e52a; --fde-2: #fff6a3; --b75: #7cc8ff; --b75-2: #d2ecff;
 }
 /* themes: the same seven as the course sites (Alt+T); no data-theme follows the system's light or dark */
-:root[data-theme="dark"] { --hero: #1c1b18; --hero-2: #2b2924; --hero-3: #3a372f; --hero-ink: #f3eddf; --deep: #0c0c0d; --deep-ink: #f3eddf; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --hero: #1c1b18; --hero-2: #2b2924; --hero-3: #3a372f; --hero-ink: #f3eddf; --deep: #0c0c0d; --deep-ink: #f3eddf; } }
 :root[data-theme="citrus"] { --hero: #ff6b2c; --hero-2: #ffd2b8; --hero-3: #ff8a52; --hero-ink: #161310; --deep: #161310; --deep-ink: #fff6dc; }
 :root[data-theme="bubblegum"] { --hero: #ff8fc8; --hero-2: #ffd6ec; --hero-3: #ff6fb8; --hero-ink: #2a1535; --deep: #2a1535; --deep-ink: #fff0f8; }
 :root[data-theme="synthwave"] { --hero: #ff2fa8; --hero-2: #ff9ad6; --hero-3: #e01890; --hero-ink: #140b26; --deep: #140b26; --deep-ink: #fbe9ff; }
