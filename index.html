@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cfarfan.github.io · Crash courses as animated lessons</title>
+<meta name="description" content="Short crash courses where every idea is a diagram that moves: the Forward Deployed Engineer roadmap and the Blind 75 coding-interview problems.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- The hub for the course sites. Each course is its own repo and GitHub Pages site, built with the same engine
+     (https://github.com/cfarfan/fde-roadmap-lessons); add a course by adding a card below and its color in style.css. -->
+<div class="land">
+  <section class="land-hero grain"><div class="land-wrap">
+    <header class="land-nav">
+      <a class="land-brand" href="./"><i>CF</i>cfarfan.github.io</a>
+      <nav class="land-links" aria-label="Sections">
+        <a href="#courses">Courses</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/cfarfan" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </header>
+    <div class="land-hero-grid">
+      <div>
+        <span class="land-kicker"><b></b>2 courses · 153 animated lessons</span>
+        <h1>Crash courses you can watch move</h1>
+        <p class="land-lede">Short lessons for busy, easily distracted brains. Every idea is a diagram that moves step by step,
+          you set the pace, and a quick check closes each lesson. Free, no sign-up, and it works offline.</p>
+        <div class="land-cta">
+          <a class="lbtn c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/">FDE roadmap →</a>
+          <a class="lbtn c-b75" href="https://cfarfan.github.io/blind75-lessons/">Blind 75 →</a>
+        </div>
+      </div>
+      <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="Two blocks, a yellow one marked FDE and a blue one marked B75, next to a star">
+        <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
+        <g class="cube c-fde" transform="translate(120 -10) scale(1.55)">
+          <path class="o top" d="M50 200 L130 178 L158 162 L78 184 Z"/>
+          <path class="o side" d="M130 178 L158 162 L158 262 L130 278 Z"/>
+          <g transform="matrix(1 -0.275 0 1 50 200)"><rect class="o ink" width="80" height="100"/><text class="badge" x="40" y="62" textLength="66" lengthAdjust="spacingAndGlyphs">FDE</text></g>
+        </g>
+        <g class="cube two c-b75" transform="translate(300 60) scale(1.3)">
+          <path class="o top" d="M50 200 L130 178 L158 162 L78 184 Z"/>
+          <path class="o side" d="M130 178 L158 162 L158 262 L130 278 Z"/>
+          <g transform="matrix(1 -0.275 0 1 50 200)"><rect class="o ink" width="80" height="100"/><text class="badge" x="40" y="62" textLength="66" lengthAdjust="spacingAndGlyphs">B75</text></g>
+        </g>
+        <g class="star">
+          <path class="ink" transform="translate(12 13)" d="M110 316L127.6 352.7L166 357.9L138 384.1L145.3 422L110 403.5L74.7 422L82 384.1L54 357.9L92.4 352.7Z"/>
+          <path class="o starf" d="M110 316L127.6 352.7L166 357.9L138 384.1L145.3 422L110 403.5L74.7 422L82 384.1L54 357.9L92.4 352.7Z"/>
+        </g>
+      </svg>
+    </div>
+  </div></section>
+
+  <section class="land-dark" id="courses"><div class="land-wrap">
+    <h2>Pick a course</h2>
+    <p class="land-sub">Each course is its own site with its own color. Your progress is saved in your browser, per course.</p>
+    <div class="courses">
+      <a class="course c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/">
+        <div class="course-top"><span class="course-badge">FDE</span><span class="course-tag">AI engineering</span></div>
+        <h3>Forward Deployed Engineer</h3>
+        <p>What an FDE really does: ship AI inside a customer's real systems, data and workflows. From the first customer
+          meeting to RAG, agents, evals, security and voice.</p>
+        <ul class="course-stats"><li><b>78</b> lessons</li><li><b>15</b> steps</li><li><b>15</b> languages</li></ul>
+        <span class="lbtn sm">Open the FDE roadmap →</span>
+      </a>
+      <a class="course c-b75" href="https://cfarfan.github.io/blind75-lessons/">
+        <div class="course-top"><span class="course-badge">B75</span><span class="course-tag">Coding interviews</span></div>
+        <h3>Blind 75</h3>
+        <p>The 75 classic interview problems, grouped into 13 patterns. Watch each solution run next to its code in
+          Python, TypeScript, JavaScript and Java, then write it yourself.</p>
+        <ul class="course-stats"><li><b>75</b> problems</li><li><b>13</b> patterns</li><li><b>4</b> code languages</li></ul>
+        <span class="lbtn sm">Open Blind 75 →</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="land-how grain" id="how"><div class="land-wrap">
+    <h2>How a lesson works</h2>
+    <p class="land-sub">No video to sit through. One idea per lesson, four to seven short screens, about five minutes.</p>
+    <div class="land-how-grid">
+      <div class="land-how-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="k">01</span>
+        <h3>Watch it move</h3><p>Each lesson is a live diagram: requests travel between systems, or array cells light up while the matching code lines glow.</p></div>
+      <div class="land-how-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg></span><span class="k">02</span>
+        <h3>Step through it</h3><p>Go one step at a time with ← and →. Every step says what just happened and why it matters.</p></div>
+      <div class="land-how-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></span><span class="k">03</span>
+        <h3>Check yourself</h3><p>A quick question closes every lesson, and the next one is one click away.</p></div>
+    </div>
+  </div></section>
+
+  <footer class="land-foot"><div class="land-wrap">
+    <p>Lessons, diagrams and code are original. The FDE course follows the
+      <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a>
+      by Amit Shekhar / Outcome School (Apache-2.0); Blind 75 follows the
+      <a href="https://leetcode.com/problem-list/oizxjoit/" target="_blank" rel="noopener">Blind 75 list</a> on LeetCode.</p>
+    <p><a href="https://github.com/cfarfan" target="_blank" rel="noopener">github.com/cfarfan</a></p>
+  </div></footer>
+</div>
+</body>
+</html>
