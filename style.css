@@ -74,16 +74,15 @@ body { margin: 0; font-family: var(--sans); background: var(--deep); }
 /* hero art: one block per course, in its color */
 .land-art { width: 100%; height: auto; overflow: visible; }
 .land-art .o { stroke: var(--hero-ink); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
-.land-art .cube .o { stroke-width: 2.4; }
-.land-art .ink { fill: var(--hero-ink); }
+.land-art .hs-ink { flood-color: var(--hero-ink); }
+.land-art .ink { fill: #141414; } .land-art .paper { fill: #fffaf0; } .land-art .b2 { fill: var(--b75-2); }
 .land-art .top { fill: var(--c2); } .land-art .side { fill: var(--c); }
-.land-art .cube .ink { fill: #141414; }
-.land-art .badge { fill: var(--c); font: 900 34px var(--display); text-anchor: middle; letter-spacing: -.02em; }
+.land-art .line { fill: none; } .land-art .dot { fill: #ff8a52; }
+.land-art .tag { fill: #141414; font: 900 24px var(--display); text-anchor: middle; }
 .land-art .starf { fill: #ff8a52; }
+.land-art .deck.c-fde { animation: float 4s ease-in-out infinite; }
 .land-art .zap { stroke: var(--hero-ink); stroke-width: 6; stroke-linecap: round; animation: zap 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .land-art .star { animation: bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.land-art .cube { animation: float 4s ease-in-out infinite; }
-.land-art .cube.two { animation-delay: -2s; }
 @keyframes zap { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 @keyframes bob { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-8px); } }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
