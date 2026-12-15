@@ -5,7 +5,7 @@
   --display: "Archivo Black", "Arial Black", "Helvetica Neue", Inter, "Noto Sans", system-ui, sans-serif;
   --hero: #f7e52a; --hero-2: #fff6a3; --hero-3: #ecd40c; --hero-ink: #141414;   /* the site's main yellow, as on the course landings; light and dark */
   --deep: #121215; --deep-ink: #f5f4ee;
-  --fde: #f7e52a; --fde-2: #fff6a3; --b75: #7cc8ff; --b75-2: #d2ecff; --sys: #7ee2a8; --sys-2: #d3f6e2;
+  --fde: #f7e52a; --fde-2: #fff6a3; --b75: #7cc8ff; --b75-2: #d2ecff; --sys: #7ee2a8; --sys-2: #d3f6e2; --crypto: #b9a2f5; --crypto-2: #e8e0fd;
 }
 /* themes: the same seven as the course sites (Alt+T); no data-theme follows the system's light or dark */
 :root[data-theme="citrus"] { --hero: #ff6b2c; --hero-2: #ffd2b8; --hero-3: #ff8a52; --hero-ink: #161310; --deep: #161310; --deep-ink: #fff6dc; }
@@ -18,6 +18,7 @@
 .c-fde { --c: var(--fde); --c2: var(--fde-2); }
 .c-b75 { --c: var(--b75); --c2: var(--b75-2); }
 .c-sys { --c: var(--sys); --c2: var(--sys-2); }
+.c-crypto { --c: var(--crypto); --c2: var(--crypto-2); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
@@ -55,7 +56,7 @@ body { margin: 0; font-family: var(--sans); background: var(--deep); }
 .lbtn { --sh: var(--hero-ink); display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; font: 700 16px var(--sans);
   color: var(--hero-ink); background: var(--c, var(--hero)); border: 2.5px solid var(--hero-ink); border-radius: 11px; box-shadow: 6px 7px 0 var(--sh);
   text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; white-space: nowrap; }
-.lbtn:is(.c-fde, .c-b75, .c-sys) { color: #141414; }
+.lbtn:is(.c-fde, .c-b75, .c-sys, .c-crypto) { color: #141414; }
 .lbtn:hover { transform: translate(-2px, -2px); box-shadow: 8px 9px 0 var(--sh); }
 .lbtn:active { transform: translate(4px, 5px); box-shadow: 2px 2px 0 var(--sh); }
 .lbtn.sm { padding: 10px 20px; font-size: 15px; box-shadow: 5px 6px 0 var(--sh); }
@@ -93,7 +94,7 @@ body { margin: 0; font-family: var(--sans); background: var(--deep); }
 .land h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 4vw, 52px); line-height: 1.06;
   letter-spacing: -.02em; text-align: center; margin: 0 0 18px; }
 .land-sub { text-align: center; max-width: 62ch; margin: 0 auto 48px; font: 400 17px/1.6 var(--sans); opacity: .86; }
-.courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 34px; }
+.courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 34px; }   /* 2 × 2 on wide screens, 1 column on phones */
 .course { display: flex; flex-direction: column; gap: 14px; padding: 28px; background: var(--c); color: #141414; text-decoration: none;
   border: 3px solid #141414; border-radius: 20px; box-shadow: 9px 10px 0 var(--deep-ink); transition: transform .12s, box-shadow .12s; }
 .course:hover { transform: translate(-3px, -3px); box-shadow: 12px 13px 0 var(--deep-ink); }

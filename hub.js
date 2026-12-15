@@ -29,10 +29,11 @@
   }));
   const link = (href, key) => `<a href="${href}" target="_blank" rel="noopener">${esc(t(key))}</a>`;
   document.querySelectorAll('[data-i18n-html="foot.credit"]').forEach(e => {
-    e.innerHTML = esc(t('foot.credit', { fde: '\u0001', b75: '\u0002', sys: '\u0003' }))
+    e.innerHTML = esc(t('foot.credit', { fde: '\u0001', b75: '\u0002', sys: '\u0003', crypto: '\u0004' }))
       .replace('\u0001', link('https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap', 'foot.fdeLink'))
       .replace('\u0002', link('https://leetcode.com/problem-list/oizxjoit/', 'foot.b75Link'))
-      .replace('\u0003', link('https://github.com/design-gurus/grokking-system-design', 'foot.sysLink'));
+      .replace('\u0003', link('https://github.com/design-gurus/grokking-system-design', 'foot.sysLink'))
+      .replace('\u0004', link('https://github.com/nakov/Practical-Cryptography-for-Developers-Book', 'foot.cryptoLink'));
   });
   const sel = document.getElementById('lang');
   sel.innerHTML = LANGS.map(l => `<option value="${l.code}" ${l.code === lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
