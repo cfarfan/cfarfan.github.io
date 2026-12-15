@@ -15,6 +15,9 @@
 :root[data-theme="8bit"] { --hero: #feae34; --hero-2: #fee761; --hero-3: #f77622; --hero-ink: #0e0e1a; --deep: #1b1c33; --deep-ink: #f4f4e8;
   --display: 'Field Pixel', ui-monospace, monospace; }
 :root[data-theme="dark"], :root[data-theme="synthwave"], :root[data-theme="8bit"] { color-scheme: dark; }
+/* dark: neutral black, the same --bg and --ink as the course sites' dark theme */
+:root[data-theme="dark"] { --deep: #050505; --deep-ink: #ededed; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --deep: #050505; --deep-ink: #ededed; } }
 .c-fde { --c: var(--fde); --c2: var(--fde-2); }
 .c-b75 { --c: var(--b75); --c2: var(--b75-2); }
 .c-sys { --c: var(--sys); --c2: var(--sys-2); }
