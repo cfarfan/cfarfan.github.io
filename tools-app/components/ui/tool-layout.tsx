@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import { Tool } from '../../types';
+import { PageHero } from './page-hero';
 
 interface ToolLayoutProps {
   tool: Tool;
@@ -29,21 +30,19 @@ export const ToolLayout: React.FC<ToolLayoutProps> & ToolLayoutComposition = ({ 
 };
 
 ToolLayout.Header = ({ tool, onBack }) => (
-  <section className="land-hero grain">
-    <div className="land-wrap py-10 md:py-14">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <button type="button" onClick={onBack} className="lbtn sm">
-          ← All utilities
-        </button>
-        <span className="land-kicker !mb-0">
-          <b />
-          <span>{tool.category}</span>
-        </span>
-      </div>
-      <h1 className="land-h1 !mb-3">{tool.name}</h1>
-      <p className="land-lede !mb-0">{tool.description}</p>
+  <PageHero>
+    <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+      <button type="button" onClick={onBack} className="lbtn sm">
+        ← All utilities
+      </button>
+      <span className="land-kicker !mb-0">
+        <b />
+        <span>{tool.category}</span>
+      </span>
     </div>
-  </section>
+    <h1 className="land-h1 !mb-3">{tool.name}</h1>
+    <p className="land-lede !mb-0">{tool.description}</p>
+  </PageHero>
 );
 
 ToolLayout.Input = ({ children, title = 'Input', actions, error }) => (

@@ -121,7 +121,11 @@ body {
   display: flex;
   align-items: center;
   gap: clamp(16px, 3vw, 36px);
-  padding: 24px 0;
+  padding: 18px 0 12px;
+}
+.page-hero-inner {
+  padding-top: clamp(8px, 1.8vw, 20px);
+  padding-bottom: clamp(24px, 4vw, 44px);
 }
 .land-brand {
   display: inline-flex;
@@ -304,7 +308,7 @@ body {
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
   align-items: center;
   gap: clamp(16px, 3vw, 44px);
-  padding: clamp(20px, 4.5vw, 48px) 0 clamp(48px, 7vw, 96px);
+  padding: 0;
 }
 .land-kicker {
   display: inline-flex;
