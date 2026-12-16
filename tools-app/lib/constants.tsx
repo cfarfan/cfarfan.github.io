@@ -52,8 +52,8 @@ export const TOOLS_DATA: Tool[] = [
   },
   {
     id: 'image-compressor',
-    name: 'Bulk Compressor',
-    description: 'Lossy and lossless client-side image optimization and resizing.',
+    name: 'Bulk Image Studio',
+    description: 'Local-only bulk image compression, visual & aspect cropping, resizing, rotation, filters, and format conversion.',
     category: 'Image Processing',
     icon: 'Minimize2',
     image: '',
