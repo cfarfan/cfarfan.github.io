@@ -1,0 +1,32 @@
+name: "Something else (Tools)"
+description: "Any other problem or feedback about the browser utilities."
+title: "[Tools] "
+labels: ["tools", "report"]
+body:
+  - type: markdown
+    attributes:
+      value: The site's "Report a problem" button fills in the tool details for you.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Link to the page.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Tool ID and name.
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      description: Active color theme.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Tell us what happened.
+    validations:
+      required: true

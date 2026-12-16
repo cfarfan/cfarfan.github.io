@@ -1,0 +1,25 @@
+name: "Tool idea or improvement"
+description: "Suggest a new browser utility or an improvement to an existing one."
+title: "[Tool idea] "
+labels: ["tools", "report", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: The site's "Report a problem" button fills in the tool details for you.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Link to the relevant page.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Tool ID and name (or "new tool").
+  - type: textarea
+    id: details
+    attributes:
+      label: Idea or improvement
+      description: What would you like the tool to do?
+    validations:
+      required: true

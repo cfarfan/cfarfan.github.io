@@ -1,0 +1,32 @@
+name: "Tool layout or display looks broken"
+description: "A tool page, panel, or theme does not display properly."
+title: "[Tool display] "
+labels: ["tools", "report", "display"]
+body:
+  - type: markdown
+    attributes:
+      value: The site's "Report a problem" button fills in the tool details for you.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Link to the tool where you saw the problem.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Tool ID and name.
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      description: Active color theme when the issue occurred.
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong?
+      description: Describe the visual or layout problem (screenshots are welcome).
+    validations:
+      required: true
