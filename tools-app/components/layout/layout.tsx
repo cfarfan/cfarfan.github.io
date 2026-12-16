@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar } from './navbar';
+import { ReportProblemModal } from '../ui/report-problem';
 
 export const THEMES = ['light', 'dark', 'citrus', 'bubblegum', 'synthwave', 'volt', '8bit'] as const;
 export type ThemeMode = (typeof THEMES)[number];
@@ -33,6 +34,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   });
 
   const [toastText, setToastText] = useState<string | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
 
   const showToast = useCallback((text: string) => {
@@ -103,13 +105,23 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               cfarfan.github.io
             </a>.
           </p>
-          <p>
+          <p className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setReportOpen(true)}
+              className="lbtn sm on-dark"
+              style={{ background: 'var(--hero)', color: 'var(--hero-ink)' }}
+            >
+              Report a problem
+            </button>
             <a href="https://github.com/cfarfan" target="_blank" rel="noopener noreferrer">
               github.com/cfarfan
             </a>
           </p>
         </div>
       </footer>
+
+      <ReportProblemModal open={reportOpen} onClose={() => setReportOpen(false)} theme={theme} />
 
       <div className={`toast ${toastText ? 'show' : ''}`} role="status" aria-live="polite">
         {toastText}

@@ -1,0 +1,32 @@
+name: "Tool bug or wrong output"
+description: "A browser utility crashes, freezes, or produces the wrong result."
+title: "[Tool bug] "
+labels: ["tools", "report", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: The site's "Report a problem" button fills in the tool details for you.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Link to the tool where you saw the problem.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Tool ID and name.
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      description: Active color theme when the issue occurred.
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong?
+      description: Sample input (if safe to share), what happened, and what you expected instead.
+    validations:
+      required: true
