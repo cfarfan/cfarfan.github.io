@@ -84,23 +84,54 @@
               <a class="lbtn c-net" href="./tools/#/tools/cron-gen">Cron Master →</a>
             </div>
           </div>
-          <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="A stack of utility cards: a yellow JSON card with an animated data node in front of a blue JWT card and a green IMG card, with a check mark">
+          <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="Colorful interlocking building blocks labeled JSON, CRON, JWT, IMG, and UUID snapping together like modular tools">
             <defs><filter id="hs2" x="-20%" y="-20%" width="150%" height="150%"><feFlood class="hs-ink"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="9" dy="10" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
-            <g transform="translate(-40 -45) scale(1.16)"><g filter="url(#hs2)">
-              <g class="deck c-sys" transform="translate(-34 6) rotate(-13 290 245)"><rect class="o side" x="150" y="100" width="240" height="300" rx="20"/><text class="tag" transform="rotate(-90 172 205)" x="172" y="205">IMG</text></g>
-              <g class="deck c-b75" transform="translate(48 6) rotate(12 310 245)"><rect class="o side" x="190" y="95" width="240" height="300" rx="20"/><text class="tag" x="398" y="138">JWT</text></g>
-              <g class="deck c-fde">
-                <rect class="o top" x="160" y="85" width="240" height="300" rx="20"/>
-                <text class="tag" x="220" y="128">JSON</text>
-                <rect class="o paper" x="190" y="155" width="56" height="56" rx="12"/><rect class="o b2" x="314" y="155" width="56" height="56" rx="12"/>
-                <path class="o line" d="M246 183h68" stroke-dasharray="2 10"/>
-                <circle class="o dot" r="8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M246 183h68"/></circle>
-                <rect class="ink" x="190" y="240" width="180" height="10" rx="5"/><rect class="ink" x="190" y="264" width="130" height="10" rx="5"/>
-                <circle class="ink" cx="235" cy="340" r="9"/><circle class="ink" cx="265" cy="340" r="9"/><circle class="o paper" cx="295" cy="340" r="8"/><circle class="o paper" cx="325" cy="340" r="8"/>
+            <g class="zap"><path d="M518 76 L562 24"/><path d="M540 104 L586 84"/><path d="M494 56 L502 24"/></g>
+            <g filter="url(#hs2)">
+              <!-- Bottom-left blue brick: JWT (3 studs) -->
+              <g class="c-b75">
+                <rect class="o side" x="96" y="302" width="44" height="18" rx="6"/>
+                <rect class="o side" x="166" y="302" width="44" height="18" rx="6"/>
+                <rect class="o side" x="236" y="302" width="44" height="18" rx="6"/>
+                <rect class="o side" x="74" y="318" width="228" height="86" rx="14"/>
+                <text class="tag" x="188" y="370">JWT</text>
               </g>
-            </g></g>
-            <g class="star" filter="url(#hs2)"><circle class="o starf" cx="125" cy="380" r="40"/><path class="o line" d="M107 380l13 13 23-25" stroke-width="6"/></g>
+              <!-- Bottom-right green brick: IMG (2 studs) -->
+              <g class="c-sys">
+                <rect class="o side" x="334" y="302" width="44" height="18" rx="6"/>
+                <rect class="o side" x="404" y="302" width="44" height="18" rx="6"/>
+                <rect class="o side" x="312" y="318" width="160" height="86" rx="14"/>
+                <text class="tag" x="392" y="370">IMG</text>
+              </g>
+              <!-- Middle-left purple brick: CRON (3 studs, bridging) -->
+              <g class="c-crypto">
+                <rect class="o side" x="166" y="206" width="44" height="18" rx="6"/>
+                <rect class="o side" x="236" y="206" width="44" height="18" rx="6"/>
+                <rect class="o side" x="306" y="206" width="44" height="18" rx="6"/>
+                <rect class="o side" x="144" y="222" width="228" height="86" rx="14"/>
+                <text class="tag" x="258" y="274">CRON</text>
+              </g>
+              <!-- Middle-right orange brick: UUID (1 stud) -->
+              <g class="c-net">
+                <rect class="o side" x="404" y="206" width="44" height="18" rx="6"/>
+                <rect class="o side" x="382" y="222" width="90" height="86" rx="14"/>
+                <text class="tag" x="427" y="273" style="font-size:19px">UUID</text>
+              </g>
+              <!-- Dashed snap guides -->
+              <path class="o line" d="M258 178v24M328 178v24" stroke-dasharray="4 7" opacity="0.65"/>
+              <!-- Top floating yellow brick: JSON (2 studs, snapping into place) -->
+              <g class="deck c-fde">
+                <rect class="o top" x="236" y="64" width="44" height="18" rx="6"/>
+                <rect class="o top" x="306" y="64" width="44" height="18" rx="6"/>
+                <rect class="o top" x="214" y="80" width="160" height="88" rx="14"/>
+                <text class="tag" x="294" y="133">{ JSON }</text>
+              </g>
+            </g>
+            <!-- Floating badge -->
+            <g class="star" filter="url(#hs2)">
+              <circle class="o starf" cx="102" cy="196" r="36"/>
+              <path class="o line" d="M90 185l-10 11 10 11M114 185l10 11-10 11M105 182l-6 28" stroke-width="4.5"/>
+            </g>
           </svg>
         </div>
       </div>
