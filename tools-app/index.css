@@ -498,6 +498,53 @@ body {
   opacity: .85;
 }
 
+/* Floating bottom-right Report a problem bubble */
+.report-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  font: 700 13px/1 var(--sans);
+  color: var(--hero-ink);
+  background: var(--hero);
+  border: 2.5px solid #141414;
+  border-radius: 999px;
+  box-shadow: 5px 6px 0 var(--deep-ink);
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, background-color .12s;
+}
+.report-fab svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.report-fab:hover {
+  background: var(--hero-2);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 8px 0 var(--deep-ink);
+}
+.report-fab:active {
+  transform: translate(3px, 4px);
+  box-shadow: 2px 2px 0 var(--deep-ink);
+}
+@media (max-width: 640px) {
+  .report-fab {
+    padding: 12px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .report-fab span { display: none; }
+}
+
 /* 8-bit theme overrides (matching cfarfan.github.io) */
 [data-theme="8bit"] .land-h1 {
   font-size: clamp(30px, 4.4vw, 54px);
