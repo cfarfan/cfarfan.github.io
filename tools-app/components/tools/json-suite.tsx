@@ -160,10 +160,11 @@ export const JsonSuite: React.FC<JsonSuiteProps> = ({ tool, onBack }) => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 h-full flex flex-col pb-8">
+        <div className="w-full">
             <ToolLayout.Header tool={tool} onBack={onBack} />
-
-            <div className="flex-grow flex flex-col lg:flex-row border border-current overflow-hidden min-h-[600px]">
+            <section className="land-dark">
+                <div className="land-wrap">
+                    <div className="ws-frame flex flex-col lg:flex-row min-h-[600px]">
                 {/* INPUT PANEL */}
                 <div className={`flex flex-col border-b lg:border-b-0 lg:border-r border-current transition-all duration-300 ease-in-out ${isInputOpen ? (isOutputOpen ? 'lg:w-1/2' : 'lg:w-full') : 'lg:w-12 bg-current/5'}`}>
                     {isInputOpen ? (
@@ -245,9 +246,13 @@ export const JsonSuite: React.FC<JsonSuiteProps> = ({ tool, onBack }) => {
                                     </div>
                                 )}
                                 {output && (
-                                    jsonMode === 'explore' ? (
-                                        <div className="p-2"><JsonTreeNode name="root" data={JSON.parse(output)} /></div>
-                                    ) : jsonMode === 'diff' ? (
+                                    jsonMode === 'explore' ? (() => {
+                                        try {
+                                            return <div className="p-2"><JsonTreeNode name="root" data={JSON.parse(output)} /></div>;
+                                        } catch {
+                                            return null;
+                                        }
+                                    })() : jsonMode === 'diff' ? (
                                         diffView === 'side' ? (
                                             renderSideBySideDiff()
                                         ) : (
@@ -275,6 +280,8 @@ export const JsonSuite: React.FC<JsonSuiteProps> = ({ tool, onBack }) => {
                     )}
                 </div>
             </div>
+                </div>
+            </section>
         </div>
     );
 };

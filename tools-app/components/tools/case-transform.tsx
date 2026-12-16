@@ -60,17 +60,28 @@ export const CaseTransform: React.FC<CaseTransformProps> = ({ tool, onBack }) =>
                 }
             >
                 <div className="space-y-4">
-                    <Input placeholder="VARIABLE_NAME" value={input} onChange={e => setInput(e.target.value)} />
+                    <Input multiline className="h-40" placeholder="Enter one or more variable names (one per line)..." value={input} onChange={e => setInput(e.target.value)} />
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                        {['snake', 'camel', 'pascal', 'kebab', 'const'].map(n => (
+                        {(['snake', 'camel', 'pascal', 'kebab', 'const'] as const).map(n => (
                             <Button key={n} onClick={() => {
-                                const s = input;
-                                const fn = n === 'snake' ? (v: string) => v.replace(/\s+/g, '_').toLowerCase() :
-                                    n === 'camel' ? (v: string) => v.replace(/(?:^\w|[A-Z]|\b\w)/g, (w, i) => i === 0 ? w.toLowerCase() : w.toUpperCase()).replace(/\s+/g, '') :
-                                        n === 'pascal' ? (v: string) => v.replace(/(?:^\w|[A-Z]|\b\w)/g, (w) => w.toUpperCase()).replace(/\s+/g, '') :
-                                            n === 'kebab' ? (v: string) => v.replace(/\s+/g, '-').toLowerCase() :
-                                                (v: string) => v.replace(/\s+/g, '_').toUpperCase();
-                                setOutput(fn(s));
+                                const splitWords = (line: string) =>
+                                    line
+                                        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+                                        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+                                        .split(/[^a-zA-Z0-9]+/)
+                                        .filter(Boolean);
+
+                                const transformLine = (line: string) => {
+                                    const words = splitWords(line);
+                                    if (words.length === 0) return '';
+                                    if (n === 'snake') return words.map(w => w.toLowerCase()).join('_');
+                                    if (n === 'kebab') return words.map(w => w.toLowerCase()).join('-');
+                                    if (n === 'const') return words.map(w => w.toUpperCase()).join('_');
+                                    if (n === 'pascal') return words.map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('');
+                                    return words.map((w, i) => i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()).join('');
+                                };
+
+                                setOutput(input.split('\n').map(transformLine).join('\n'));
                             }}>{n}</Button>
                         ))}
                     </div>

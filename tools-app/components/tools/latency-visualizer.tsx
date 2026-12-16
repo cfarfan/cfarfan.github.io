@@ -94,17 +94,17 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
 
     useEffect(() => {
         if (activeView === 'graph' && parsedData && graphRef.current) {
-            mermaid.initialize({ startOnLoad: true, theme: 'dark', fontFamily: 'monospace' });
+            mermaid.initialize({ startOnLoad: false, theme: 'dark', fontFamily: 'monospace' });
             const graphDefinition = generateMermaidGraph(parsedData);
+            const renderId = `mermaid-graph-${Date.now()}`;
 
-            // Mermaid rendering is async
-            mermaid.render('mermaid-graph', graphDefinition).then((result) => {
+            mermaid.render(renderId, graphDefinition).then((result) => {
                 if (graphRef.current) {
                     graphRef.current.innerHTML = result.svg;
                 }
             }).catch(e => {
                 console.error("Mermaid error:", e);
-                if (graphRef.current) graphRef.current.innerHTML = "Error rendering graph";
+                if (graphRef.current) graphRef.current.textContent = "Error rendering graph";
             });
         }
     }, [activeView, parsedData]);
@@ -113,9 +113,8 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
         let def = '';
         const currentId = nodeId.replace(/[^a-zA-Z0-9]/g, '');
 
-        // Define node
-        // Style: Rect with label "Name\nValue"
-        const label = `${node.name}<br/>${node.value}ms`;
+        const safeName = String(node.name ?? 'Node').replace(/"/g, '&quot;').replace(/[<>]/g, '');
+        const label = `${safeName}<br/>${node.value}ms`;
         def += `${currentId}["${label}"]\n`;
 
         if (parentId) {
@@ -162,6 +161,13 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
         };
 
         const totalDuration = rootNode.value;
+        if (!totalDuration || totalDuration <= 0) {
+            return (
+                <div className="text-center opacity-60 py-12 font-mono text-xs">
+                    Total duration must be greater than 0ms to render flamegraph.
+                </div>
+            );
+        }
         const flatNodes = flatten(rootNode, 0, 0, totalDuration);
         const maxDepth = Math.max(...flatNodes.map(n => n.depth));
         const rowHeight = 32; // px
@@ -199,9 +205,11 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="w-full">
             <ToolLayout.Header tool={tool} onBack={onBack} />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[600px] border border-current p-6">
+            <section className="land-dark">
+                <div className="land-wrap">
+                    <div className="ws-frame grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[600px] p-6">
 
                 {/* Input Column */}
                 <div className="flex flex-col gap-4 h-full">
@@ -256,6 +264,8 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
                 </div>
 
             </div>
+                </div>
+            </section>
         </div>
     );
 };

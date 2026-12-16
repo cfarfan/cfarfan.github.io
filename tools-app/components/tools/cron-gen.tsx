@@ -112,7 +112,10 @@ export const CronGen: React.FC<CronGenProps> = ({ tool, onBack }) => {
                 if (cronDom.includes('-') || cronDom.includes(',') || cronDom.includes('/')) {
                     parts.push({ text: `on ${domDesc.text}`, color: domDesc.color });
                 } else {
-                    parts.push({ text: `on the ${cronDom}th day`, color: 'text-emerald-500' });
+                    const n = parseInt(cronDom, 10);
+                    const mod100 = n % 100;
+                    const suffix = (mod100 >= 11 && mod100 <= 13) ? 'th' : (n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th');
+                    parts.push({ text: `on the ${cronDom}${Number.isNaN(n) ? '' : suffix} day`, color: 'text-emerald-500' });
                 }
             }
 
@@ -139,9 +142,9 @@ export const CronGen: React.FC<CronGenProps> = ({ tool, onBack }) => {
             if (cronDow === '*') parts.push({ text: "every day of the week", color: 'text-amber-500' });
             else {
                 if (/^\d+$/.test(cronDow)) {
-                    const dIndex = parseInt(cronDow);
-                    if (dIndex >= 0 && dIndex <= 6) {
-                        parts.push({ text: `on ${dowNames[dIndex]}s`, color: 'text-amber-500' });
+                    const dIndex = parseInt(cronDow, 10);
+                    if (dIndex >= 0 && dIndex <= 7) {
+                        parts.push({ text: `on ${dowNames[dIndex % 7]}s`, color: 'text-amber-500' });
                     } else {
                         parts.push({ text: `on day-of-week ${cronDow}`, color: 'text-amber-500' });
                     }
