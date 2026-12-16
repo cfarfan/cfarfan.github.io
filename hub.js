@@ -59,4 +59,54 @@
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT') { e.preventDefault(); cycle(e.shiftKey ? -1 : 1); }
   });
   label();
+
+  // ---------- hero slider (Courses <-> Utilities) ----------
+  const slider = document.getElementById('hero-slider');
+  if (slider) {
+    const slides = [...slider.querySelectorAll('.hero-slide')];
+    const tabs = [...slider.querySelectorAll('.hero-tab')];
+    let idx = 0;
+    let auto = null;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === idx;
+        s.hidden = !active;
+        s.classList.toggle('is-active', active);
+      });
+      tabs.forEach((b, i) => {
+        const active = i === idx;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    const startAuto = () => {
+      if (reduced || auto) return;
+      auto = setInterval(() => show(idx + 1), 7000);
+    };
+    const stopAuto = () => {
+      if (auto) { clearInterval(auto); auto = null; }
+    };
+
+    tabs.forEach(b => b.addEventListener('click', () => { stopAuto(); show(Number(b.dataset.go)); }));
+    document.getElementById('hero-prev')?.addEventListener('click', () => { stopAuto(); show(idx - 1); });
+    document.getElementById('hero-next')?.addEventListener('click', () => { stopAuto(); show(idx + 1); });
+    slider.addEventListener('mouseenter', stopAuto);
+    slider.addEventListener('mouseleave', startAuto);
+    slider.addEventListener('focusin', stopAuto);
+    slider.addEventListener('focusout', startAuto);
+    startAuto();
+  }
+
+  // ---------- tools category filter ----------
+  const filterBtns = [...document.querySelectorAll('[data-tool-cat]')];
+  const toolCards = [...document.querySelectorAll('.tool-item')];
+  filterBtns.forEach(b => b.addEventListener('click', () => {
+    const cat = b.dataset.toolCat;
+    filterBtns.forEach(x => x.classList.toggle('is-active', x === b));
+    toolCards.forEach(c => { c.hidden = cat !== 'All' && c.dataset.cat !== cat; });
+  }));
 })();

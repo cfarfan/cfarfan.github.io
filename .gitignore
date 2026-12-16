@@ -1,0 +1,10 @@
+# Tools app build/install artifacts
+tools-app/node_modules/
+tools-app/dist/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

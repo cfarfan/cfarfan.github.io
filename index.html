@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cfarfan.github.io · Crash courses as animated lessons</title>
-<meta name="description" content="Short crash courses where every idea is a diagram that moves: the Forward Deployed Engineer roadmap and the Blind 75 coding-interview problems.">
+<title>cfarfan.github.io · Animated courses &amp; browser utilities</title>
+<meta name="description" content="Short crash courses where every idea is a diagram that moves, plus 10 client-side developer utilities that run offline in your browser.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assets/pixel-font.css">
-<script>/* saved theme before first paint (shared with the course sites) */ try { var th = localStorage.getItem('fr.theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
+<script>/* saved theme before first paint (shared with the course sites and tools) */ try { var th = localStorage.getItem('fr.theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
 <script src="i18n.js"></script>
 </head>
 <body>
-<!-- The hub for the course sites. Each course is its own repo and GitHub Pages site, built with the same engine
-     (https://github.com/cfarfan/fde-roadmap-lessons); add a course by adding a card below and its color in style.css. -->
+<!-- The hub for the course sites and browser utilities. Each course is its own repo and GitHub Pages site;
+     the interactive utilities live in ./tools/ (built from ./tools-app/). -->
 <div class="land">
   <section class="land-hero grain"><div class="land-wrap">
     <header class="land-nav">
       <a class="land-brand" href="./"><i>CF</i>cfarfan.github.io</a>
       <nav class="land-links" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
         <a href="#courses" data-i18n="nav.courses">Courses</a>
+        <a href="#tools">Tools</a>
         <a href="#how" data-i18n="nav.how">How it works</a>
         <a href="https://github.com/cfarfan" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
@@ -27,41 +28,98 @@
         <button type="button" class="lghost" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Light</span></button>
       </div>
     </header>
-    <div class="land-hero-grid">
-      <div>
-        <span class="land-kicker"><b></b><span data-i18n="hero.kicker">5 courses · 281 animated lessons</span></span>
-        <h1 data-i18n="hero.title">Crash courses you can watch move</h1>
-        <p class="land-lede" data-i18n="hero.lede">Short lessons for busy, easily distracted brains. Every idea is a diagram that moves step by step,
-          you set the pace, and a quick check closes each lesson. Free, no sign-up, and it works offline.</p>
-        <div class="land-cta">
-          <a class="lbtn c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/" data-i18n="hero.fde">FDE roadmap →</a>
-          <a class="lbtn c-b75" href="https://cfarfan.github.io/blind75-lessons/">Blind 75 →</a>
-          <a class="lbtn c-sys" href="https://cfarfan.github.io/system-design-lessons/" data-i18n="hero.sys">System Design →</a>
-          <a class="lbtn c-crypto" href="https://cfarfan.github.io/cryptography-lessons/" data-i18n="hero.crypto">Cryptography →</a>
-          <a class="lbtn c-net" href="https://cfarfan.github.io/networking-lessons/" data-i18n="hero.net">Networking →</a>
+
+    <!-- Hero Slider: Courses + Utilities -->
+    <div class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Featured sections">
+      <!-- Slide 1: Animated Crash Courses -->
+      <div class="hero-slide is-active" data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 2: Courses">
+        <div class="land-hero-grid">
+          <div>
+            <span class="land-kicker"><b></b><span data-i18n="hero.kicker">5 courses · 281 animated lessons</span></span>
+            <h1 data-i18n="hero.title">Crash courses you can watch move</h1>
+            <p class="land-lede" data-i18n="hero.lede">Short lessons for busy, easily distracted brains. Every idea is a diagram that moves step by step,
+              you set the pace, and a quick check closes each lesson. Free, no sign-up, and it works offline.</p>
+            <div class="land-cta">
+              <a class="lbtn c-fde" href="https://cfarfan.github.io/fde-roadmap-lessons/" data-i18n="hero.fde">FDE roadmap →</a>
+              <a class="lbtn c-b75" href="https://cfarfan.github.io/blind75-lessons/">Blind 75 →</a>
+              <a class="lbtn c-sys" href="https://cfarfan.github.io/system-design-lessons/" data-i18n="hero.sys">System Design →</a>
+              <a class="lbtn c-crypto" href="https://cfarfan.github.io/cryptography-lessons/" data-i18n="hero.crypto">Cryptography →</a>
+              <a class="lbtn c-net" href="https://cfarfan.github.io/networking-lessons/" data-i18n="hero.net">Networking →</a>
+            </div>
+          </div>
+          <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="A stack of lesson cards: a yellow FDE card with a small diagram and step dots in front of a blue B75 card and a green SYS card, with a check mark" data-i18n-attr="aria-label:hero.art">
+            <defs><filter id="hs" x="-20%" y="-20%" width="150%" height="150%"><feFlood class="hs-ink"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="9" dy="10" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
+            <g transform="translate(-40 -45) scale(1.16)"><g filter="url(#hs)">
+              <g class="deck c-sys" transform="translate(-34 6) rotate(-13 290 245)"><rect class="o side" x="150" y="100" width="240" height="300" rx="20"/><text class="tag" transform="rotate(-90 172 205)" x="172" y="205">SYS</text></g>
+              <g class="deck c-b75" transform="translate(48 6) rotate(12 310 245)"><rect class="o side" x="190" y="95" width="240" height="300" rx="20"/><text class="tag" x="398" y="138">B75</text></g>
+              <g class="deck c-fde">
+                <rect class="o top" x="160" y="85" width="240" height="300" rx="20"/>
+                <text class="tag" x="214" y="128">FDE</text>
+                <rect class="o paper" x="190" y="155" width="56" height="56" rx="12"/><rect class="o b2" x="314" y="155" width="56" height="56" rx="12"/>
+                <path class="o line" d="M246 183h68" stroke-dasharray="2 10"/>
+                <circle class="o dot" r="8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M246 183h68"/></circle>
+                <rect class="ink" x="190" y="240" width="180" height="10" rx="5"/><rect class="ink" x="190" y="264" width="130" height="10" rx="5"/>
+                <circle class="ink" cx="235" cy="340" r="9"/><circle class="ink" cx="265" cy="340" r="9"/><circle class="o paper" cx="295" cy="340" r="8"/><circle class="o paper" cx="325" cy="340" r="8"/>
+              </g>
+            </g></g>
+            <g class="star" filter="url(#hs)"><circle class="o starf" cx="125" cy="380" r="40"/><path class="o line" d="M107 380l13 13 23-25" stroke-width="6"/></g>
+          </svg>
         </div>
       </div>
-      <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="A stack of lesson cards: a yellow FDE card with a small diagram and step dots in front of a blue B75 card and a green SYS card, with a check mark" data-i18n-attr="aria-label:hero.art">
-        <defs><filter id="hs" x="-20%" y="-20%" width="150%" height="150%"><feFlood class="hs-ink"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="9" dy="10" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-        <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
-        <g transform="translate(-40 -45) scale(1.16)"><g filter="url(#hs)">
-          <g class="deck c-sys" transform="translate(-34 6) rotate(-13 290 245)"><rect class="o side" x="150" y="100" width="240" height="300" rx="20"/><text class="tag" transform="rotate(-90 172 205)" x="172" y="205">SYS</text></g>
-          <g class="deck c-b75" transform="translate(48 6) rotate(12 310 245)"><rect class="o side" x="190" y="95" width="240" height="300" rx="20"/><text class="tag" x="398" y="138">B75</text></g>
-          <g class="deck c-fde">
-            <rect class="o top" x="160" y="85" width="240" height="300" rx="20"/>
-            <text class="tag" x="214" y="128">FDE</text>
-            <rect class="o paper" x="190" y="155" width="56" height="56" rx="12"/><rect class="o b2" x="314" y="155" width="56" height="56" rx="12"/>
-            <path class="o line" d="M246 183h68" stroke-dasharray="2 10"/>
-            <circle class="o dot" r="8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M246 183h68"/></circle>
-            <rect class="ink" x="190" y="240" width="180" height="10" rx="5"/><rect class="ink" x="190" y="264" width="130" height="10" rx="5"/>
-            <circle class="ink" cx="235" cy="340" r="9"/><circle class="ink" cx="265" cy="340" r="9"/><circle class="o paper" cx="295" cy="340" r="8"/><circle class="o paper" cx="325" cy="340" r="8"/>
-          </g>
-        </g></g>
-        <g class="star" filter="url(#hs)"><circle class="o starf" cx="125" cy="380" r="40"/><path class="o line" d="M107 380l13 13 23-25" stroke-width="6"/></g>
-      </svg>
+
+      <!-- Slide 2: Browser Utilities -->
+      <div class="hero-slide" data-slide="1" role="group" aria-roledescription="slide" aria-label="2 of 2: Utilities" hidden>
+        <div class="land-hero-grid">
+          <div>
+            <span class="land-kicker"><b></b><span>10 utilities · 100% client-side</span></span>
+            <h1>Utilities that run in your browser</h1>
+            <p class="land-lede">Fast, autonomous tools for software engineering and asset processing.
+              JSON, JWT, Cron, Regex, UUIDs, and WASM image compression—free, no sign-up, and no data leaves your machine.</p>
+            <div class="land-cta">
+              <a class="lbtn c-fde" href="#tools">Explore all tools →</a>
+              <a class="lbtn c-b75" href="./tools/#/tools/json-suite">JSON Suite →</a>
+              <a class="lbtn c-sys" href="./tools/#/tools/jwt-analyzer">JWT Inspector →</a>
+              <a class="lbtn c-crypto" href="./tools/#/tools/image-compressor">Compressor →</a>
+              <a class="lbtn c-net" href="./tools/#/tools/cron-gen">Cron Master →</a>
+            </div>
+          </div>
+          <svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="A stack of utility cards: a yellow JSON card with an animated data node in front of a blue JWT card and a green IMG card, with a check mark">
+            <defs><filter id="hs2" x="-20%" y="-20%" width="150%" height="150%"><feFlood class="hs-ink"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="9" dy="10" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
+            <g transform="translate(-40 -45) scale(1.16)"><g filter="url(#hs2)">
+              <g class="deck c-sys" transform="translate(-34 6) rotate(-13 290 245)"><rect class="o side" x="150" y="100" width="240" height="300" rx="20"/><text class="tag" transform="rotate(-90 172 205)" x="172" y="205">IMG</text></g>
+              <g class="deck c-b75" transform="translate(48 6) rotate(12 310 245)"><rect class="o side" x="190" y="95" width="240" height="300" rx="20"/><text class="tag" x="398" y="138">JWT</text></g>
+              <g class="deck c-fde">
+                <rect class="o top" x="160" y="85" width="240" height="300" rx="20"/>
+                <text class="tag" x="220" y="128">JSON</text>
+                <rect class="o paper" x="190" y="155" width="56" height="56" rx="12"/><rect class="o b2" x="314" y="155" width="56" height="56" rx="12"/>
+                <path class="o line" d="M246 183h68" stroke-dasharray="2 10"/>
+                <circle class="o dot" r="8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M246 183h68"/></circle>
+                <rect class="ink" x="190" y="240" width="180" height="10" rx="5"/><rect class="ink" x="190" y="264" width="130" height="10" rx="5"/>
+                <circle class="ink" cx="235" cy="340" r="9"/><circle class="ink" cx="265" cy="340" r="9"/><circle class="o paper" cx="295" cy="340" r="8"/><circle class="o paper" cx="325" cy="340" r="8"/>
+              </g>
+            </g></g>
+            <g class="star" filter="url(#hs2)"><circle class="o starf" cx="125" cy="380" r="40"/><path class="o line" d="M107 380l13 13 23-25" stroke-width="6"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="hero-controls">
+        <div class="hero-tabs" role="tablist" aria-label="Switch hero slide">
+          <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-go="0"><b>01</b> Courses</button>
+          <button type="button" class="hero-tab" role="tab" aria-selected="false" data-go="1"><b>02</b> Utilities</button>
+        </div>
+        <div class="hero-arrows">
+          <button type="button" class="lghost" id="hero-prev" aria-label="Previous slide">←</button>
+          <button type="button" class="lghost" id="hero-next" aria-label="Next slide">→</button>
+        </div>
+      </div>
     </div>
   </div></section>
 
+  <!-- Courses Section -->
   <section class="land-dark" id="courses"><div class="land-wrap">
     <h2 data-i18n="courses.title">Pick a course</h2>
     <p class="land-sub" data-i18n="courses.lede">Each course is its own site with its own color. Your progress is saved in your browser, per course.</p>
@@ -109,7 +167,82 @@
     </div>
   </div></section>
 
-  <section class="land-how grain" id="how"><div class="land-wrap">
+  <!-- Tools Section (merged from dotcom) -->
+  <section class="land-how grain" id="tools"><div class="land-wrap">
+    <h2>Pick a utility</h2>
+    <p class="land-sub">10 client-side developer utilities that run directly in your browser. Zero backend calls, zero tracking, shared color themes.</p>
+    <div class="tool-filters" role="group" aria-label="Filter utilities by category">
+      <button type="button" class="lbtn sm is-active" data-tool-cat="All">All (10)</button>
+      <button type="button" class="lbtn sm" data-tool-cat="Software Engineering">Software Engineering</button>
+      <button type="button" class="lbtn sm" data-tool-cat="Image Processing">Image Processing</button>
+      <button type="button" class="lbtn sm" data-tool-cat="Utilities">Utilities</button>
+    </div>
+    <div class="tools-grid">
+      <a class="course c-fde tool-item" data-cat="Software Engineering" href="./tools/#/tools/json-suite">
+        <div class="course-top"><span class="course-badge">JSON</span><span class="course-tag">Pro Suite</span></div>
+        <h3>JSON Suite</h3>
+        <p>All-in-one utility for JSON: Prettify, Minify, Diff, and Visual Exploration.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-b75 tool-item" data-cat="Software Engineering" href="./tools/#/tools/uuid-gen">
+        <div class="course-top"><span class="course-badge">UUID</span><span class="course-tag">Updated</span></div>
+        <h3>ID Generator</h3>
+        <p>Generate high-entropy UUID v4 (random) and v5 (namespace-based) identifiers.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-sys tool-item" data-cat="Software Engineering" href="./tools/#/tools/base64">
+        <div class="course-top"><span class="course-badge">B64</span><span class="course-tag">Encoding</span></div>
+        <h3>Base64 Suite</h3>
+        <p>Standard encoding and decoding for text and binary assets.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-crypto tool-item" data-cat="Software Engineering" href="./tools/#/tools/jwt-analyzer">
+        <div class="course-top"><span class="course-badge">JWT</span><span class="course-tag">Security</span></div>
+        <h3>JWT Inspector</h3>
+        <p>Decode and validate JSON Web Tokens. Inspect header, payload, and expiry.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-net tool-item" data-cat="Software Engineering" href="./tools/#/tools/cron-gen">
+        <div class="course-top"><span class="course-badge">CRON</span><span class="course-tag">Scheduling</span></div>
+        <h3>Cron Master</h3>
+        <p>Build complex schedule expressions with human-readable descriptions.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-fde tool-item" data-cat="Image Processing" href="./tools/#/tools/image-compressor">
+        <div class="course-top"><span class="course-badge">IMG</span><span class="course-tag">Local-Only</span></div>
+        <h3>Bulk Compressor</h3>
+        <p>Lossy and lossless client-side image optimization and resizing via WebAssembly.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-b75 tool-item" data-cat="Software Engineering" href="./tools/#/tools/regex-playground">
+        <div class="course-top"><span class="course-badge">REGX</span><span class="course-tag">Patterns</span></div>
+        <h3>Regex Lab</h3>
+        <p>Test patterns against sample data with real-time matching and explanation.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-sys tool-item" data-cat="Software Engineering" href="./tools/#/tools/case-transform">
+        <div class="course-top"><span class="course-badge">CASE</span><span class="course-tag">Strings</span></div>
+        <h3>Variable Case</h3>
+        <p>Batch convert strings between snake_case, camelCase, kebab-case, and more.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-crypto tool-item" data-cat="Utilities" href="./tools/#/tools/uuid-extractor">
+        <div class="course-top"><span class="course-badge">FIND</span><span class="course-tag">Utilities</span></div>
+        <h3>UUID Extractor</h3>
+        <p>Extract, deduplicate, and format UUIDs from any text payload.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+      <a class="course c-net tool-item" data-cat="Utilities" href="./tools/#/tools/latency-visualizer">
+        <div class="course-top"><span class="course-badge">PING</span><span class="course-tag">Utilities</span></div>
+        <h3>Latency Visualizer</h3>
+        <p>Visualize node latency composition and structure.</p>
+        <span class="lbtn sm">Open tool →</span>
+      </a>
+    </div>
+  </div></section>
+
+  <!-- How it works Section -->
+  <section class="land-dark" id="how"><div class="land-wrap">
     <h2 data-i18n="how.title">How a lesson works</h2>
     <p class="land-sub" data-i18n="how.lede">No video to sit through. One idea per lesson, four to seven short screens, about five minutes.</p>
     <div class="land-how-grid">
@@ -124,7 +257,7 @@
 
   <footer class="land-foot"><div class="land-wrap">
     <p data-i18n-html="foot.credit"></p>
-    <p><a href="https://github.com/cfarfan" target="_blank" rel="noopener">github.com/cfarfan</a></p>
+    <p><a href="./tools/">Tools</a> · <a href="https://github.com/cfarfan" target="_blank" rel="noopener">github.com/cfarfan</a></p>
   </div></footer>
 </div>
 <script src="hub.js"></script>
