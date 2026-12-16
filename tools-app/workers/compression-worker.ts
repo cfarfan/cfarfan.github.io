@@ -43,8 +43,8 @@ const processImage = async (file: File, quality: number = 80): Promise<Compressi
         }
         case 'image/png': {
             const { decode, encode } = await import('@jsquash/png');
-            const { default: initDec } = await import('@jsquash/png/decode');
-            const { default: initEnc } = await import('@jsquash/png/encode');
+            const { init: initDec } = await import('@jsquash/png/decode');
+            const { init: initEnc } = await import('@jsquash/png/encode');
             await Promise.all([
                 initDec(pngWasmUrl),
                 initEnc(pngWasmUrl)

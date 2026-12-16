@@ -18,8 +18,11 @@ interface FileState extends CompressionResult {
 export const ImageCompressor: React.FC<ImageCompressorProps> = ({ tool, onBack }) => {
     const [results, setResults] = useState<FileState[]>([]);
     const [processing, setProcessing] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const [quality, setQuality] = useState(80);
     const workerRef = useRef<comlink.Remote<CompressionWorkerType> | null>(null);
+    const resultsRef = useRef<FileState[]>([]);
+    resultsRef.current = results;
 
     useEffect(() => {
         const worker = new CompressionWorker();
@@ -27,26 +30,31 @@ export const ImageCompressor: React.FC<ImageCompressorProps> = ({ tool, onBack }
         
         return () => {
             worker.terminate();
+            resultsRef.current.forEach(res => URL.revokeObjectURL(res.fileUrl));
         };
     }, []);
 
     const processFiles = async (files: FileList) => {
         if (!workerRef.current) return;
         setProcessing(true);
+        setError(null);
         
         const newResults: FileState[] = [];
-        for (let file of Array.from(files)) {
+        const errors: string[] = [];
+        for (const file of Array.from(files)) {
             try {
                 const res = await workerRef.current.processImage(file, quality);
                 newResults.push({
                     ...res,
                     fileUrl: URL.createObjectURL(res.blob),
                 });
-            } catch (err) {
+            } catch (err: any) {
                 console.error(`Failed to compress ${file.name}:`, err);
+                errors.push(`${file.name}: ${err?.message || 'compression failed'}`);
             }
         }
         
+        if (errors.length > 0) setError(errors.join(' | '));
         setResults(prev => [...newResults, ...prev]);
         setProcessing(false);
     };
@@ -71,7 +79,7 @@ export const ImageCompressor: React.FC<ImageCompressorProps> = ({ tool, onBack }
 
     return (
         <ToolLayout tool={tool} onBack={onBack}>
-            <ToolLayout.Input title="IMAGE_UPLOAD">
+            <ToolLayout.Input title="IMAGE_UPLOAD" error={error}>
                 <div className="space-y-6">
                     <div className="space-y-2">
                         <label className="text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">Smart Lossy Quality ({quality}%)</label>
@@ -85,16 +93,23 @@ export const ImageCompressor: React.FC<ImageCompressorProps> = ({ tool, onBack }
                         />
                     </div>
                     
-                    <div className="border border-current p-20 flex flex-col items-center justify-center group hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] cursor-pointer transition-all">
+                    <label
+                        htmlFor="image-upload"
+                        className="border-2 border-dashed border-current rounded-2xl p-16 flex flex-col items-center justify-center group hover:bg-[var(--hero)] hover:text-[var(--hero-ink)] cursor-pointer transition-all"
+                    >
                         <input type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml,image/gif" multiple className="hidden" id="image-upload" onChange={(e) => {
-                            const files = e.target.files; 
-                            if (!files || files.length === 0) return; 
+                            const files = e.target.files;
+                            if (!files || files.length === 0) return;
                             void processFiles(files);
+                            e.target.value = '';
                         }} />
-                        <label htmlFor="image-upload" className="cursor-pointer font-black text-sm tracking-widest transition-all uppercase">
+                        <span className="font-black text-sm tracking-widest uppercase">
                             Select_Bulk_Images
-                        </label>
-                    </div>
+                        </span>
+                        <span className="font-mono text-[11px] opacity-60 mt-2">
+                            JPEG · PNG · WebP · SVG · GIF
+                        </span>
+                    </label>
                     {processing && <div className="font-mono text-[10px] animate-pulse">PROCESSING IN BACKGROUND...</div>}
                 </div>
             </ToolLayout.Input>

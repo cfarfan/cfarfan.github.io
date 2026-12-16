@@ -39,6 +39,7 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
     const [matches, setMatches] = useState<MatchDetail[]>([]);
     const [error, setError] = useState<string | null>(null);
     const [explanationNodes, setExplanationNodes] = useState<any[]>([]);
+    const matchOverlayRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         localStorage.setItem(`cfarfan-toolkit-utils_${tool.id}_regexStr`, JSON.stringify(regexStr));
@@ -114,11 +115,12 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
     );
 
     return (
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="w-full">
             <ToolLayout.Header tool={tool} onBack={onBack} />
-
-            {/* Custom 2-column grid for Regex Playground to utilize full width */}
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] border border-current h-[calc(100vh-200px)] min-h-[600px]">
+            <section className="land-dark">
+                <div className="land-wrap">
+                    {/* Custom 2-column grid for Regex Playground */}
+                    <div className="ws-frame grid grid-cols-1 lg:grid-cols-[1fr_320px] min-h-[620px]">
 
                 {/* Left Column: Input & Output */}
                 <div className="flex flex-col gap-6 h-full overflow-hidden p-6 border-b lg:border-b-0 lg:border-r border-current">
@@ -134,8 +136,8 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
                             </div>
                         </div>
                         <div className="relative group">
-                            {/* Input Overlay for Highlighting */}
-                            <div className="absolute inset-0 z-0 p-6" aria-hidden="true">
+                            {/* Input Overlay for Highlighting (padding matches Input's p-4 + 2px border) */}
+                            <div className="absolute inset-0 z-0 p-[18px] pointer-events-none overflow-hidden font-mono text-lg font-bold tracking-wide whitespace-pre" aria-hidden="true">
                                 <RegexHighlighter regex={regexStr} />
                             </div>
                             <Input
@@ -144,7 +146,7 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
                                 value={regexStr}
                                 onChange={(e) => setRegexStr(e.target.value)}
                             />
-                            {error && <div className="absolute top-full left-0 text-red-500 text-[10px] font-mono mt-1">{error}</div>}
+                            {error && <div className="text-red-400 text-xs font-mono mt-2">{error}</div>}
                         </div>
                     </div>
 
@@ -154,14 +156,20 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
                             <Label>TEST_STRING</Label>
                             <ActionButton onClick={generateLocalRandomData}>Load_Example</ActionButton>
                         </div>
-                        <div className="relative flex-1 border border-current bg-transparent flex flex-col">
-                            <div className="absolute inset-0 p-4 font-mono text-sm leading-relaxed whitespace-pre-wrap break-all pointer-events-none overflow-auto custom-scrollbar z-0 opacity-100" aria-hidden="true">
+                        <div className="relative flex-1 min-h-[260px] border-2 border-current rounded-xl bg-transparent flex flex-col overflow-hidden">
+                            <div ref={matchOverlayRef} className="absolute inset-0 p-4 font-mono text-sm leading-relaxed whitespace-pre-wrap break-all pointer-events-none overflow-hidden z-0 opacity-100" aria-hidden="true">
                                 <MatchHighlighter text={testStr} matches={matches} />
                             </div>
                             <textarea
                                 className="absolute inset-0 w-full h-full bg-transparent p-4 font-mono text-sm leading-relaxed outline-none resize-none z-10 text-transparent caret-[var(--text-primary)] custom-scrollbar"
                                 value={testStr}
                                 onChange={(e) => setTestStr(e.target.value)}
+                                onScroll={(e) => {
+                                    if (matchOverlayRef.current) {
+                                        matchOverlayRef.current.scrollTop = e.currentTarget.scrollTop;
+                                        matchOverlayRef.current.scrollLeft = e.currentTarget.scrollLeft;
+                                    }
+                                }}
                                 placeholder="Paste your text here..."
                                 spellCheck={false}
                             />
@@ -202,6 +210,8 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
 
                 </div>
             </div>
+                </div>
+            </section>
         </div>
     );
 };

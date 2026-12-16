@@ -30,6 +30,20 @@ export const Base64Tool: React.FC<Base64ToolProps> = ({ tool, onBack }) => {
         localStorage.setItem(`cfarfan-toolkit-utils_${tool.id}_input`, JSON.stringify(input));
     }, [tool.id, input]);
 
+    const encodeBase64 = (text: string) => {
+        const bytes = new TextEncoder().encode(text);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+    };
+
+    const decodeBase64 = (b64: string) => {
+        const cleaned = b64.trim().replace(/-/g, '+').replace(/_/g, '/');
+        const binary = atob(cleaned);
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+    };
+
     const generateLocalRandomData = (variant?: string) => {
         const randomInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
         const randomStr = (len = 8) => Math.random().toString(36).substring(2, 2 + len).toUpperCase();
@@ -43,7 +57,7 @@ export const Base64Tool: React.FC<Base64ToolProps> = ({ tool, onBack }) => {
         const chosen = samples[randomInt(0, samples.length - 1)];
 
         if (variant === 'decode') {
-            setInput(btoa(chosen));
+            setInput(encodeBase64(chosen));
         } else {
             setInput(chosen);
         }
@@ -85,8 +99,8 @@ export const Base64Tool: React.FC<Base64ToolProps> = ({ tool, onBack }) => {
                 <div className="space-y-4">
                     <Input multiline className="h-40" placeholder="TEXT_OR_DATA" value={input} onChange={(e) => setInput(e.target.value)} />
                     <div className="grid grid-cols-2 gap-4">
-                        <Button onClick={() => setOutput(btoa(input))}>ENCODE</Button>
-                        <Button onClick={() => { try { setOutput(atob(input)); setError(null); } catch { setError("Invalid Base64."); } }}>DECODE</Button>
+                        <Button onClick={() => { try { setOutput(encodeBase64(input)); setError(null); } catch { setError("Failed to encode input."); } }}>ENCODE</Button>
+                        <Button onClick={() => { try { setOutput(decodeBase64(input)); setError(null); } catch { setError("Invalid Base64."); } }}>DECODE</Button>
                     </div>
                 </div>
             </ToolLayout.Input>

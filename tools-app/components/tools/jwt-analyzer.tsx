@@ -74,12 +74,29 @@ export const JwtAnalyzer: React.FC<JwtAnalyzerProps> = ({ tool, onBack }) => {
                     <Input multiline className="h-40" placeholder="PASTE_JWT" value={input} onChange={(e) => setInput(e.target.value)} />
                     <Button onClick={() => {
                         try {
-                            const parts = input.split('.');
-                            const head = JSON.parse(atob(parts[0]));
-                            const payload = JSON.parse(atob(parts[1]));
-                            setOutput(JSON.stringify({ header: head, payload, meta: { expiry_local: payload.exp ? new Date(payload.exp * 1000).toLocaleString() : 'N/A' } }, null, 2));
+                            const decodeBase64Url = (segment: string) => {
+                                const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');
+                                const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+                                const binary = atob(padded);
+                                const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+                                return new TextDecoder().decode(bytes);
+                            };
+                            const parts = input.trim().split('.');
+                            if (parts.length < 2) throw new Error('Invalid JWT format');
+                            const head = JSON.parse(decodeBase64Url(parts[0]));
+                            const payload = JSON.parse(decodeBase64Url(parts[1]));
+                            const nowSec = Math.floor(Date.now() / 1000);
+                            setOutput(JSON.stringify({
+                                header: head,
+                                payload,
+                                meta: {
+                                    issued_local: payload.iat ? new Date(payload.iat * 1000).toLocaleString() : 'N/A',
+                                    expiry_local: payload.exp ? new Date(payload.exp * 1000).toLocaleString() : 'N/A',
+                                    expired: payload.exp ? payload.exp < nowSec : null,
+                                }
+                            }, null, 2));
                             setError(null);
-                        } catch { setError("Failed to decode JWT."); }
+                        } catch { setError("Failed to decode JWT. Ensure it is a valid Base64URL token."); }
                     }}>ANALYZE_CLAIMS</Button>
                 </div>
             </ToolLayout.Input>

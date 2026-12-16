@@ -43,10 +43,13 @@ export const UuidExtractor: React.FC<UuidExtractorProps> = ({ tool, onBack }) =>
 
         let processed = matches;
         if (deduplicate) {
-            processed = [...new Set(matches)]; // Case sensitivity might leave dups if cases differ, usually UUIDs are treated case-insensitively but strings are not.
-            // Let's normalize to lowercase for proper deduplication if desired? 
-            // Standard UUIDs are often lowercase. Let's strict dedupe on exact string matches for now.
-            processed = [...new Set(matches)];
+            const seen = new Set<string>();
+            processed = matches.filter(uuid => {
+                const key = uuid.toLowerCase();
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
         }
 
         const sep = separator.replace(/\\n/g, '\n').replace(/\\t/g, '\t');
