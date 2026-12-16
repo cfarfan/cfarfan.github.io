@@ -1,24 +1,23 @@
 import React from 'react';
 import { Github, Mail, ExternalLink } from 'lucide-react';
+import { PageHero } from '../components/ui/page-hero';
 
 export const About: React.FC = () => {
   const skills = ['TypeScript', 'Rust', 'WebAssembly', 'Systems Design', 'AI Engineering', 'Performance'];
 
   return (
     <div className="w-full">
-      <section className="land-hero grain">
-        <div className="land-wrap py-14 md:py-20">
-          <span className="land-kicker">
-            <b />
-            <span>About · Camilo Farfán</span>
-          </span>
-          <h1 className="land-h1">Software engineer &amp; builder</h1>
-          <p className="land-lede !mb-0">
-            Building fast client-side developer utilities, Rust desktop/WASM apps, and animated
-            crash courses that make complex engineering topics visual and interactive.
-          </p>
-        </div>
-      </section>
+      <PageHero>
+        <span className="land-kicker">
+          <b />
+          <span>About · Camilo Farfán</span>
+        </span>
+        <h1 className="land-h1">Software engineer &amp; builder</h1>
+        <p className="land-lede !mb-0">
+          Building fast client-side developer utilities, Rust desktop/WASM apps, and animated
+          crash courses that make complex engineering topics visual and interactive.
+        </p>
+      </PageHero>
 
       <section className="land-dark">
         <div className="land-wrap">

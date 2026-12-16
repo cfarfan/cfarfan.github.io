@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { TOOLS_DATA } from '../lib/constants';
 import { ToolCard } from '../components/tool-card';
+import { PageHero } from '../components/ui/page-hero';
 import { ToolCategory } from '../types';
 
 export const Tools: React.FC = () => {
@@ -17,9 +18,8 @@ export const Tools: React.FC = () => {
   return (
     <div className="w-full">
       {/* Hero section matching cfarfan.github.io */}
-      <section className="land-hero grain">
-        <div className="land-wrap">
-          <div className="land-hero-grid">
+      <PageHero>
+        <div className="land-hero-grid">
             <div>
               <span className="land-kicker">
                 <b />
@@ -107,8 +107,7 @@ export const Tools: React.FC = () => {
               </g>
             </svg>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Dark section with pastel utility cards */}
       <section className="land-dark" id="utilities">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BLOG_POSTS } from '../lib/constants';
 import ReactMarkdown from 'react-markdown';
+import { PageHero } from '../components/ui/page-hero';
 import { BlogPost } from '../types';
 
 export const Blog: React.FC = () => {
@@ -9,27 +10,25 @@ export const Blog: React.FC = () => {
   if (selectedPost) {
     return (
       <div className="w-full">
-        <section className="land-hero grain">
-          <div className="land-wrap py-12 md:py-16">
-            <button
-              type="button"
-              onClick={() => setSelectedPost(null)}
-              className="lbtn sm mb-8"
-            >
-              ← Back to journal
-            </button>
-            <div className="mb-4">
-              <span className="land-kicker !mb-0">
-                <b />
-                <span>{selectedPost.date} · {selectedPost.readTime}</span>
-              </span>
-            </div>
-            <h1 className="land-h1 !mb-4">{selectedPost.title}</h1>
-            <p className="font-mono text-xs font-bold uppercase tracking-widest opacity-80">
-              By {selectedPost.author}
-            </p>
+        <PageHero>
+          <button
+            type="button"
+            onClick={() => setSelectedPost(null)}
+            className="lbtn sm mb-6"
+          >
+            ← Back to journal
+          </button>
+          <div className="mb-4">
+            <span className="land-kicker !mb-0">
+              <b />
+              <span>{selectedPost.date} · {selectedPost.readTime}</span>
+            </span>
           </div>
-        </section>
+          <h1 className="land-h1 !mb-4">{selectedPost.title}</h1>
+          <p className="font-mono text-xs font-bold uppercase tracking-widest opacity-80">
+            By {selectedPost.author}
+          </p>
+        </PageHero>
 
         <section className="land-dark">
           <div className="land-wrap max-w-4xl">
@@ -54,18 +53,16 @@ export const Blog: React.FC = () => {
 
   return (
     <div className="w-full">
-      <section className="land-hero grain">
-        <div className="land-wrap py-14 md:py-20">
-          <span className="land-kicker">
-            <b />
-            <span>{BLOG_POSTS.length} entries</span>
-          </span>
-          <h1 className="land-h1">Journal</h1>
-          <p className="land-lede !mb-0">
-            Logs, thoughts, and technical notes on building fast, client-side web utilities.
-          </p>
-        </div>
-      </section>
+      <PageHero>
+        <span className="land-kicker">
+          <b />
+          <span>{BLOG_POSTS.length} entries</span>
+        </span>
+        <h1 className="land-h1">Journal</h1>
+        <p className="land-lede !mb-0">
+          Logs, thoughts, and technical notes on building fast, client-side web utilities.
+        </p>
+      </PageHero>
 
       <section className="land-dark">
         <div className="land-wrap">
