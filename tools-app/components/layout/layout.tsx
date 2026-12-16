@@ -105,21 +105,27 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               cfarfan.github.io
             </a>.
           </p>
-          <p className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setReportOpen(true)}
-              className="lbtn sm on-dark"
-              style={{ background: 'var(--hero)', color: 'var(--hero-ink)' }}
-            >
-              Report a problem
-            </button>
+          <p>
             <a href="https://github.com/cfarfan" target="_blank" rel="noopener noreferrer">
               github.com/cfarfan
             </a>
           </p>
         </div>
       </footer>
+
+      <button
+        type="button"
+        onClick={() => setReportOpen(true)}
+        className="report-fab"
+        aria-label="Report a problem"
+        title="Report a problem"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+        <span>Report a problem</span>
+      </button>
 
       <ReportProblemModal open={reportOpen} onClose={() => setReportOpen(false)} theme={theme} />
 
