@@ -130,17 +130,15 @@ body { margin: 0; font-family: var(--sans); background: var(--deep); }
 
 /* tools section & filters */
 .tool-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: -18px auto 38px; }
-.tool-filters .lbtn { background: #fffaf0; color: #141414; }
-.tool-filters .lbtn.is-active { background: #141414; color: var(--hero); }
+.tool-filters .lbtn { background: #fffaf0; color: #141414; border-color: #141414; --sh: var(--deep-ink); }
+.tool-filters .lbtn.is-active { background: var(--hero); color: var(--hero-ink); }
 .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 26px; }
-.land-how .course { box-shadow: 8px 9px 0 var(--hero-ink); }
-.land-how .course:hover { box-shadow: 11px 12px 0 var(--hero-ink); }
 .tool-item[hidden] { display: none; }
 
 /* how it works */
 .land-how { background: var(--hero); padding: clamp(64px, 9vw, 110px) 0; }
 .land-how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.land-how-card { background: #fff; color: #141414; border: 2.5px solid #141414; border-radius: 18px; padding: 26px; box-shadow: 8px 9px 0 var(--hero); }
+.land-how-card { background: #fff; color: #141414; border: 2.5px solid var(--hero-ink); border-radius: 18px; padding: 26px; box-shadow: 8px 9px 0 var(--hero-ink); }
 .land-how-card:nth-child(1) .ic { background: var(--fde); } .land-how-card:nth-child(2) .ic { background: var(--b75); } .land-how-card:nth-child(3) .ic { background: #ff8a52; }
 .land-how-card .ic { width: 58px; height: 58px; border: 2.5px solid #141414; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; }
 .land-how-card .ic svg { width: 30px; height: 30px; fill: none; stroke: #141414; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
