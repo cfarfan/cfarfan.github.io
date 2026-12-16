@@ -1,0 +1,104 @@
+import React, { ReactNode } from 'react';
+import { Tool } from '../../types';
+
+interface ToolLayoutProps {
+  tool: Tool;
+  onBack: () => void;
+  children: ReactNode;
+}
+
+interface ToolLayoutComposition {
+  Header: React.FC<{ tool: Tool; onBack: () => void }>;
+  Input: React.FC<{ children: ReactNode; title?: string; actions?: ReactNode; error?: string | null }>;
+  Output: React.FC<{ children: ReactNode; title?: string; actions?: ReactNode; isEmpty?: boolean }>;
+}
+
+export const ToolLayout: React.FC<ToolLayoutProps> & ToolLayoutComposition = ({ tool, onBack, children }) => {
+  return (
+    <div className="w-full">
+      <ToolLayout.Header tool={tool} onBack={onBack} />
+      <section className="land-dark">
+        <div className="land-wrap">
+          <div className="ws-frame grid grid-cols-1 lg:grid-cols-2">
+            {children}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+ToolLayout.Header = ({ tool, onBack }) => (
+  <section className="land-hero grain">
+    <div className="land-wrap py-10 md:py-14">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <button type="button" onClick={onBack} className="lbtn sm">
+          ← All utilities
+        </button>
+        <span className="land-kicker !mb-0">
+          <b />
+          <span>{tool.category}</span>
+        </span>
+      </div>
+      <h1 className="land-h1 !mb-3">{tool.name}</h1>
+      <p className="land-lede !mb-0">{tool.description}</p>
+    </div>
+  </section>
+);
+
+ToolLayout.Input = ({ children, title = 'Input', actions, error }) => (
+  <div
+    className="p-6 md:p-8 border-b-2 lg:border-b-0 lg:border-r-2 flex flex-col min-h-[540px]"
+    style={{ borderColor: 'var(--deep-ink)' }}
+  >
+    <div
+      className="flex flex-wrap justify-between items-center gap-3 border-b-2 pb-4 mb-6 min-h-[52px]"
+      style={{ borderColor: 'color-mix(in srgb, var(--deep-ink) 25%, transparent)' }}
+    >
+      <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase opacity-70">
+        {title}
+      </span>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+    </div>
+    <div className="flex-grow">
+      {children}
+      {error && (
+        <div
+          className="p-4 mt-4 rounded-xl border-2 text-xs font-bold uppercase tracking-wide"
+          style={{ background: '#ffab70', color: '#141414', borderColor: '#141414' }}
+        >
+          Error: {error}
+        </div>
+      )}
+    </div>
+  </div>
+);
+
+ToolLayout.Output = ({ children, title = 'Output', actions, isEmpty }) => (
+  <div className="p-6 md:p-8 flex flex-col min-h-[540px]">
+    <div
+      className="flex flex-wrap justify-between items-center gap-3 border-b-2 pb-4 mb-6 min-h-[52px]"
+      style={{ borderColor: 'color-mix(in srgb, var(--deep-ink) 25%, transparent)' }}
+    >
+      <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase">
+        {title}
+      </span>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+    </div>
+
+    <div className="flex-grow overflow-auto">
+      {isEmpty ? (
+        <div
+          className="h-full min-h-[240px] flex items-center justify-center opacity-40 rounded-xl border-2 border-dashed"
+          style={{ borderColor: 'var(--deep-ink)' }}
+        >
+          <span className="font-mono text-xs font-bold tracking-[0.3em] uppercase">
+            Awaiting input…
+          </span>
+        </div>
+      ) : (
+        children
+      )}
+    </div>
+  </div>
+);

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cfarfan.github.io · Browser utilities</title>
+  <meta name="description" content="Client-side developer utilities for JSON, JWT, cron, regex, UUIDs, image compression, and more. Free, no sign-up, runs in your browser.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./pixel-font.css">
+  <script>
+    /* saved theme before first paint (same 7 themes & key as cfarfan.github.io) */
+    try {
+      var th = localStorage.getItem('fr.theme');
+      if (th) document.documentElement.dataset.theme = th;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
