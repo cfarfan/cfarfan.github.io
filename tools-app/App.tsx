@@ -13,10 +13,10 @@ const App: React.FC = () => {
       <Layout>
         <Routes>
           <Route path="/" element={<Tools />} />
-          <Route path="/tools/:id" element={<ToolDetail />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/about" element={<About />} />
-          {/* Use Navigate for cleaner catch-all behavior */}
+          <Route path="/:id" element={<ToolDetail />} />
+          <Route path="/tools/:id" element={<ToolDetail />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

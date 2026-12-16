@@ -20,7 +20,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onCycleTheme, selectTheme
   ];
 
   const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/' || location.pathname.startsWith('/tools');
+    if (path === '/') {
+      return !location.pathname.startsWith('/blog') && !location.pathname.startsWith('/about');
+    }
     return location.pathname.startsWith(path);
   };
 
