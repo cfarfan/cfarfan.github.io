@@ -123,7 +123,7 @@ export const Tools: React.FC = () => {
             {filteredTools.map((tool, index) => (
               <Link
                 key={tool.id}
-                to={`/tools/${tool.id}`}
+                to={`/${tool.id}`}
                 className="block no-underline"
               >
                 <ToolCard tool={tool} colorIndex={index % 5} />
