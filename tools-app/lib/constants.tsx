@@ -95,6 +95,15 @@ export const TOOLS_DATA: Tool[] = [
     icon: 'BarChart',
     image: '',
     exampleInput: '{ "name": "Total", "value": 100 }'
+  },
+  {
+    id: 'mermaid-editor',
+    name: 'Mermaid Editor',
+    description: 'Write Mermaid and watch the diagram update live. Templates, zoom, and SVG or PNG export.',
+    category: 'Software Engineering',
+    icon: 'Workflow',
+    image: '',
+    badge: 'New'
   }
 ];
 

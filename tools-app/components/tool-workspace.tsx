@@ -10,6 +10,7 @@ import { ImageCompressor } from './tools/image-compressor';
 import { CaseTransform } from './tools/case-transform';
 import { LatencyVisualizer } from './tools/latency-visualizer';
 import { UuidExtractor } from './tools/uuid-extractor';
+import { MermaidEditor } from './tools/mermaid-editor';
 import { DefaultTool } from './tools/default-tool';
 
 interface ToolWorkspaceProps {
@@ -39,6 +40,8 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onBack }) =>
       return <LatencyVisualizer tool={tool} onBack={onBack} />;
     case 'uuid-extractor':
       return <UuidExtractor tool={tool} onBack={onBack} />;
+    case 'mermaid-editor':
+      return <MermaidEditor tool={tool} onBack={onBack} />;
     default:
       return <DefaultTool tool={tool} onBack={onBack} />;
   }

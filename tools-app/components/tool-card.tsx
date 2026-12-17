@@ -17,6 +17,7 @@ const BADGE_MAP: Record<string, string> = {
   'case-transform': 'CASE',
   'latency-visualizer': 'PING',
   'uuid-extractor': 'FIND',
+  'mermaid-editor': 'FLOW',
 };
 
 export const ToolCard: React.FC<ToolCardProps> = ({ tool, colorIndex = 0 }) => {

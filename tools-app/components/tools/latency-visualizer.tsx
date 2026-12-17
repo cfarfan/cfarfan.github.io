@@ -4,7 +4,7 @@ import { Tool } from '../../types';
 import { ToolLayout } from '../ui/tool-layout';
 import { Label } from '../ui/label';
 import { ActionButton } from '../ui/action-button';
-import mermaid from 'mermaid';
+import { renderMermaid } from '../../lib/mermaid';
 
 interface LatencyVisualizerProps {
     tool: Tool;
@@ -56,8 +56,6 @@ const DEFAULT_JSON = JSON.stringify(
     null,
     2
 );
-
-let mermaidInitialized = false;
 
 const normalizeNode = (raw: RawNode, path = '0'): Node => {
     const children = Array.isArray(raw.children)
@@ -158,15 +156,9 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
 
     useEffect(() => {
         if (activeView === 'graph' && parsedData && graphRef.current) {
-            if (!mermaidInitialized) {
-                mermaid.initialize({ startOnLoad: false, theme: 'dark', fontFamily: 'monospace' });
-                mermaidInitialized = true;
-            }
             const graphDefinition = generateMermaidGraph(parsedData);
-            const renderId = `mermaid-graph-${Date.now()}`;
 
-            mermaid
-                .render(renderId, graphDefinition)
+            renderMermaid(graphDefinition, 'dark')
                 .then((result) => {
                     setRenderedSvg(result.svg);
                     if (graphRef.current) {
@@ -396,7 +388,7 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
                                         </div>
                                     ) : (
                                         <div className="mermaid-container flex justify-center p-4">
-                                            <div ref={graphRef} />
+                                            <div ref={graphRef} className="w-full [&_svg]:block [&_svg]:mx-auto [&_svg]:max-w-full [&_svg]:h-auto" />
                                         </div>
                                     )
                                 ) : (
