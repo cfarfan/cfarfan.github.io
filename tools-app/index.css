@@ -598,3 +598,17 @@ pre { tab-size: 2; }
   .land-tools { margin-left: auto; }
   .land-tools .lghost span { display: none; }
 }
+
+/* Expanded tool workspace: full window width, compact hero, taller panes. Small screens already use the full width. */
+.expand-toggle { display: none; }
+@media (min-width: 1024px) {
+  .expand-toggle { display: inline-flex; }
+  [data-tool-expanded] { --pane-h: max(460px, calc(100dvh - 410px)); }
+  [data-tool-expanded] .land-wrap { max-width: none; padding: 0 24px; }
+  [data-tool-expanded] .page-hero-inner { padding-top: 4px; padding-bottom: 16px; }
+  [data-tool-expanded] .page-hero-inner > div { margin-bottom: 12px; }
+  [data-tool-expanded] .page-hero-inner .land-h1 { font-size: 26px; text-shadow: none; }
+  [data-tool-expanded] .page-hero-inner .land-lede { display: none; }
+  [data-tool-expanded] .land-dark { padding: 20px 0 32px; }
+  [data-tool-expanded] .ws-frame { min-height: calc(100dvh - 230px); }
+}
