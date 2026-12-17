@@ -600,15 +600,17 @@ pre { tab-size: 2; }
 }
 
 /* Expanded tool workspace: full window width, compact hero, taller panes. Small screens already use the full width. */
-.expand-toggle { display: none; }
+.tool-bar { display: none; }
 @media (min-width: 1024px) {
-  .expand-toggle { display: inline-flex; }
-  [data-tool-expanded] { --pane-h: max(460px, calc(100dvh - 410px)); }
+  /* Toolbar lives in the dark section's top padding, right-aligned above the workspace frame. */
+  .tool-bar { display: flex; justify-content: flex-end; gap: 12px; margin: calc(24px - clamp(56px, 8vw, 96px)) 0 24px; }
+  [data-tool-expanded] { --pane-h: max(460px, calc(100dvh - 470px)); }
   [data-tool-expanded] .land-wrap { max-width: none; padding: 0 24px; }
   [data-tool-expanded] .page-hero-inner { padding-top: 4px; padding-bottom: 16px; }
   [data-tool-expanded] .page-hero-inner > div { margin-bottom: 12px; }
   [data-tool-expanded] .page-hero-inner .land-h1 { font-size: 26px; text-shadow: none; }
   [data-tool-expanded] .page-hero-inner .land-lede { display: none; }
   [data-tool-expanded] .land-dark { padding: 20px 0 32px; }
-  [data-tool-expanded] .ws-frame { min-height: calc(100dvh - 230px); }
+  [data-tool-expanded] .tool-bar { margin: 0 0 18px; }
+  [data-tool-expanded] .ws-frame { min-height: calc(100dvh - 290px); }
 }

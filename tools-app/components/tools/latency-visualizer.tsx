@@ -294,6 +294,7 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
             <ToolLayout.Header tool={tool} onBack={onBack} />
             <section className="land-dark">
                 <div className="land-wrap">
+                    <ToolLayout.Toolbar />
                     <div className="ws-frame grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[600px] p-6">
                         {/* Input Column */}
                         <div className="flex flex-col gap-3 h-full">

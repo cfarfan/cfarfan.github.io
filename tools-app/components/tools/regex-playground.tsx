@@ -164,6 +164,7 @@ export const RegexPlayground: React.FC<RegexPlaygroundProps> = ({ tool, onBack }
             <ToolLayout.Header tool={tool} onBack={onBack} />
             <section className="land-dark">
                 <div className="land-wrap">
+                    <ToolLayout.Toolbar />
                     <div className="ws-frame grid grid-cols-1 lg:grid-cols-[1fr_340px] min-h-[620px]">
                         {/* Left Column: Pattern, Test String, Optional Replace */}
                         <div className="flex flex-col gap-5 h-full overflow-hidden p-6 border-b lg:border-b-0 lg:border-r border-current">

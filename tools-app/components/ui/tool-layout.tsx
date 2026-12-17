@@ -11,6 +11,7 @@ interface ToolLayoutProps {
 
 interface ToolLayoutComposition {
   Header: React.FC<{ tool: Tool; onBack: () => void }>;
+  Toolbar: React.FC;
   Input: React.FC<{ children: ReactNode; title?: string; actions?: ReactNode; error?: string | null }>;
   Output: React.FC<{ children: ReactNode; title?: string; actions?: ReactNode; isEmpty?: boolean }>;
 }
@@ -33,7 +34,7 @@ const ExpandButton: React.FC = () => {
       onClick={() => setExpanded((v) => !v)}
       aria-pressed={expanded}
       title={expanded ? 'Back to the normal width' : 'Use the full window width'}
-      className="lbtn sm expand-toggle"
+      className="lbtn sm on-dark"
     >
       {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
       {expanded ? 'Collapse' : 'Expand'}
@@ -47,6 +48,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> & ToolLayoutComposition = ({ 
       <ToolLayout.Header tool={tool} onBack={onBack} />
       <section className="land-dark">
         <div className="land-wrap">
+          <ToolLayout.Toolbar />
           <div className="ws-frame grid grid-cols-1 lg:grid-cols-2">
             {children}
           </div>
@@ -62,17 +64,21 @@ ToolLayout.Header = ({ tool, onBack }) => (
       <button type="button" onClick={onBack} className="lbtn sm">
         ← All utilities
       </button>
-      <div className="flex flex-wrap items-center gap-4">
-        <span className="land-kicker !mb-0">
-          <b />
-          <span>{tool.category}</span>
-        </span>
-        <ExpandButton />
-      </div>
+      <span className="land-kicker !mb-0">
+        <b />
+        <span>{tool.category}</span>
+      </span>
     </div>
     <h1 className="land-h1 !mb-3">{tool.name}</h1>
     <p className="land-lede !mb-0">{tool.description}</p>
   </PageHero>
+);
+
+/** Sits at the top right of the dark section, above the workspace frame. */
+ToolLayout.Toolbar = () => (
+  <div className="tool-bar">
+    <ExpandButton />
+  </div>
 );
 
 ToolLayout.Input = ({ children, title = 'Input', actions, error }) => (

@@ -246,6 +246,7 @@ export const JsonSuite: React.FC<JsonSuiteProps> = ({ tool, onBack }) => {
             <ToolLayout.Header tool={tool} onBack={onBack} />
             <section className="land-dark">
                 <div className="land-wrap">
+                    <ToolLayout.Toolbar />
                     <div className="ws-frame flex flex-col lg:flex-row min-h-[600px]">
                         {/* INPUT PANEL */}
                         <div className={`flex flex-col border-b lg:border-b-0 lg:border-r border-current transition-all duration-300 ease-in-out ${isInputOpen ? (isOutputOpen ? 'lg:w-1/2' : 'lg:w-full') : 'lg:w-12 bg-current/5'}`}>
