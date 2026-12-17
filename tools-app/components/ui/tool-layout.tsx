@@ -1,4 +1,5 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useLayoutEffect, useState } from 'react';
+import { Maximize2, Minimize2 } from 'lucide-react';
 import { Tool } from '../../types';
 import { PageHero } from './page-hero';
 
@@ -13,6 +14,32 @@ interface ToolLayoutComposition {
   Input: React.FC<{ children: ReactNode; title?: string; actions?: ReactNode; error?: string | null }>;
   Output: React.FC<{ children: ReactNode; title?: string; actions?: ReactNode; isEmpty?: boolean }>;
 }
+
+const EXPANDED_KEY = 'cfarfan-toolkit-utils_expanded';
+
+/** Full-width workspace, shared by every tool. The layout itself lives in index.css under [data-tool-expanded]. */
+const ExpandButton: React.FC = () => {
+  const [expanded, setExpanded] = useState(() => localStorage.getItem(EXPANDED_KEY) === '1');
+
+  useLayoutEffect(() => {
+    localStorage.setItem(EXPANDED_KEY, expanded ? '1' : '0');
+    document.documentElement.toggleAttribute('data-tool-expanded', expanded);
+    return () => document.documentElement.removeAttribute('data-tool-expanded');
+  }, [expanded]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => setExpanded((v) => !v)}
+      aria-pressed={expanded}
+      title={expanded ? 'Back to the normal width' : 'Use the full window width'}
+      className="lbtn sm expand-toggle"
+    >
+      {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+      {expanded ? 'Collapse' : 'Expand'}
+    </button>
+  );
+};
 
 export const ToolLayout: React.FC<ToolLayoutProps> & ToolLayoutComposition = ({ tool, onBack, children }) => {
   return (
@@ -35,10 +62,13 @@ ToolLayout.Header = ({ tool, onBack }) => (
       <button type="button" onClick={onBack} className="lbtn sm">
         ← All utilities
       </button>
-      <span className="land-kicker !mb-0">
-        <b />
-        <span>{tool.category}</span>
-      </span>
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="land-kicker !mb-0">
+          <b />
+          <span>{tool.category}</span>
+        </span>
+        <ExpandButton />
+      </div>
     </div>
     <h1 className="land-h1 !mb-3">{tool.name}</h1>
     <p className="land-lede !mb-0">{tool.description}</p>

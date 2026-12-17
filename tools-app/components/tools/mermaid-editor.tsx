@@ -272,7 +272,7 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
       >
         <textarea
           aria-label="Mermaid source"
-          className="w-full h-[460px] bg-transparent border-2 border-current rounded-xl p-4 font-mono text-[13px] leading-relaxed outline-none resize-y placeholder:opacity-40"
+          className="w-full h-[var(--pane-h,460px)] bg-transparent border-2 border-current rounded-xl p-4 font-mono text-[13px] leading-relaxed outline-none resize-y placeholder:opacity-40"
           value={code}
           onChange={(e) => setCode(e.target.value)}
           spellCheck={false}
@@ -319,7 +319,7 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
       >
         <div
           ref={canvasRef}
-          className={`relative w-full h-[460px] overflow-hidden rounded-xl border-2 border-current select-none touch-none ${
+          className={`relative w-full h-[var(--pane-h,460px)] overflow-hidden rounded-xl border-2 border-current select-none touch-none ${
             dragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
           style={{ background: backgroundFor(rendered?.theme ?? theme) }}
