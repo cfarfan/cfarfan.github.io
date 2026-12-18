@@ -4,7 +4,7 @@ import { Tool } from '../../types';
 import { ToolLayout } from '../ui/tool-layout';
 import { ActionButton } from '../ui/action-button';
 import { CopyButton } from '../ui/copy-button';
-import { MERMAID_THEMES, MermaidDiagram, MermaidLook, MermaidTheme, renderMermaid } from '../../lib/mermaid';
+import { MERMAID_LOOKS, MERMAID_THEMES, MermaidDiagram, MermaidLook, MermaidTheme, renderMermaid } from '../../lib/mermaid';
 import { MERMAID_TEMPLATES } from '../../lib/mermaid-templates';
 
 interface MermaidEditorProps {
@@ -27,10 +27,7 @@ const PNG_MAX_SIDE = 8192;
 
 const THEME_IDS = Object.keys(MERMAID_THEMES) as MermaidTheme[];
 
-const LOOKS: { id: MermaidLook; label: string }[] = [
-  { id: 'classic', label: 'Classic' },
-  { id: 'handDrawn', label: 'Hand-drawn' },
-];
+const LOOK_IDS = Object.keys(MERMAID_LOOKS) as MermaidLook[];
 
 const backgroundFor = (theme: MermaidTheme) => MERMAID_THEMES[theme].background;
 
@@ -80,7 +77,7 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
     () => THEME_IDS.find((id) => id === localStorage.getItem(storageKey('theme'))) ?? 'default'
   );
   const [look, setLook] = useState<MermaidLook>(
-    () => LOOKS.find((l) => l.id === localStorage.getItem(storageKey('look')))?.id ?? 'classic'
+    () => LOOK_IDS.find((id) => id === localStorage.getItem(storageKey('look'))) ?? 'classic'
   );
   const [replacedCode, setReplacedCode] = useState<string | null>(null);
   const [rendered, setRendered] = useState<{ diagram: MermaidDiagram; theme: MermaidTheme } | null>(null);
@@ -318,9 +315,9 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
               value={look}
               onChange={(e) => setLook(e.target.value as MermaidLook)}
             >
-              {LOOKS.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.label}
+              {LOOK_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {MERMAID_LOOKS[id]}
                 </option>
               ))}
             </select>
