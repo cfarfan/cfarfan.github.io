@@ -90,7 +90,7 @@ export const TOOLS_DATA: Tool[] = [
   {
     id: 'latency-visualizer',
     name: 'Latency Visualizer',
-    description: 'Visualize node latency composition and structure.',
+    description: 'Flamegraph viewer for profiler output (folded stacks, speedscope, .cpuprofile) or a hand-written latency tree.',
     category: 'Utilities',
     icon: 'BarChart',
     image: '',
