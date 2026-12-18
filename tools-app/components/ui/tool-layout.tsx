@@ -121,7 +121,8 @@ ToolLayout.Output = ({ children, title = 'Output', actions, isEmpty }) => (
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
 
-    <div className="flex-grow overflow-auto">
+    {/* Padding (cancelled by the negative margin) leaves room for button shadows inside the scroll clip. */}
+    <div className="flex-grow overflow-auto pr-2 pb-2 -mr-2 -mb-2">
       {isEmpty ? (
         <div
           className="h-full min-h-[240px] flex items-center justify-center opacity-40 rounded-xl border-2 border-dashed"
