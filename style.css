@@ -5,7 +5,7 @@
   --display: "Archivo Black", "Arial Black", "Helvetica Neue", Inter, "Noto Sans", system-ui, sans-serif;
   --hero: #f7e52a; --hero-2: #fff6a3; --hero-3: #ecd40c; --hero-ink: #141414;   /* the site's main yellow, as on the course landings; light and dark */
   --deep: #121215; --deep-ink: #f5f4ee;
-  --fde: #f7e52a; --fde-2: #fff6a3; --b75: #7cc8ff; --b75-2: #d2ecff; --sys: #7ee2a8; --sys-2: #d3f6e2; --crypto: #b9a2f5; --crypto-2: #e8e0fd; --net: #ffab70; --net-2: #ffe3cf;
+  --fde: #f7e52a; --fde-2: #fff6a3; --b75: #7cc8ff; --b75-2: #d2ecff; --sys: #7ee2a8; --sys-2: #d3f6e2; --crypto: #b9a2f5; --crypto-2: #e8e0fd; --net: #ffab70; --net-2: #ffe3cf; --llm: #ff8fab; --llm-2: #ffdde6;
 }
 /* themes: the same seven as the course sites (Alt+T); no data-theme follows the system's light or dark */
 :root[data-theme="citrus"] { --hero: #ff6b2c; --hero-2: #ffd2b8; --hero-3: #ff8a52; --hero-ink: #161310; --deep: #161310; --deep-ink: #fff6dc; }
@@ -23,6 +23,7 @@
 .c-sys { --c: var(--sys); --c2: var(--sys-2); }
 .c-crypto { --c: var(--crypto); --c2: var(--crypto-2); }
 .c-net { --c: var(--net); --c2: var(--net-2); }
+.c-llm { --c: var(--llm); --c2: var(--llm-2); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
