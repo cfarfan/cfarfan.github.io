@@ -4,7 +4,7 @@ import { Tool } from '../../types';
 import { ToolLayout } from '../ui/tool-layout';
 import { ActionButton } from '../ui/action-button';
 import { CopyButton } from '../ui/copy-button';
-import { MermaidDiagram, MermaidTheme, renderMermaid } from '../../lib/mermaid';
+import { MERMAID_THEMES, MermaidDiagram, MermaidLook, MermaidTheme, renderMermaid } from '../../lib/mermaid';
 import { MERMAID_TEMPLATES } from '../../lib/mermaid-templates';
 
 interface MermaidEditorProps {
@@ -25,14 +25,14 @@ const FIT_PADDING = 24;
 const PNG_SCALE = 2;
 const PNG_MAX_SIDE = 8192;
 
-const THEMES: { id: MermaidTheme; label: string }[] = [
-  { id: 'default', label: 'Default' },
-  { id: 'neutral', label: 'Neutral' },
-  { id: 'forest', label: 'Forest' },
-  { id: 'dark', label: 'Dark' },
+const THEME_IDS = Object.keys(MERMAID_THEMES) as MermaidTheme[];
+
+const LOOKS: { id: MermaidLook; label: string }[] = [
+  { id: 'classic', label: 'Classic' },
+  { id: 'handDrawn', label: 'Hand-drawn' },
 ];
 
-const backgroundFor = (theme: MermaidTheme) => (theme === 'dark' ? '#1b1b1f' : '#ffffff');
+const backgroundFor = (theme: MermaidTheme) => MERMAID_THEMES[theme].background;
 
 const clampScale = (scale: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 
@@ -77,7 +77,10 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
     () => localStorage.getItem(storageKey('code')) ?? MERMAID_TEMPLATES[0].code
   );
   const [theme, setTheme] = useState<MermaidTheme>(
-    () => THEMES.find((t) => t.id === localStorage.getItem(storageKey('theme')))?.id ?? 'default'
+    () => THEME_IDS.find((id) => id === localStorage.getItem(storageKey('theme'))) ?? 'default'
+  );
+  const [look, setLook] = useState<MermaidLook>(
+    () => LOOKS.find((l) => l.id === localStorage.getItem(storageKey('look')))?.id ?? 'classic'
   );
   const [replacedCode, setReplacedCode] = useState<string | null>(null);
   const [rendered, setRendered] = useState<{ diagram: MermaidDiagram; theme: MermaidTheme } | null>(null);
@@ -96,7 +99,8 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
   useEffect(() => {
     localStorage.setItem(storageKey('code'), code);
     localStorage.setItem(storageKey('theme'), theme);
-  }, [tool.id, code, theme]);
+    localStorage.setItem(storageKey('look'), look);
+  }, [tool.id, code, theme, look]);
 
   useEffect(() => {
     setExportError(null);
@@ -107,7 +111,7 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
     }
     let stale = false;
     const timer = window.setTimeout(() => {
-      renderMermaid(code, theme)
+      renderMermaid(code, theme, look)
         .then((next) => {
           if (stale) return;
           setRendered({ diagram: next, theme });
@@ -122,7 +126,7 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
       stale = true;
       window.clearTimeout(timer);
     };
-  }, [code, theme]);
+  }, [code, theme, look]);
 
   const fit = useCallback(() => {
     const el = canvasRef.current;
@@ -302,9 +306,21 @@ export const MermaidEditor: React.FC<MermaidEditorProps> = ({ tool, onBack }) =>
               value={theme}
               onChange={(e) => setTheme(e.target.value as MermaidTheme)}
             >
-              {THEMES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
+              {THEME_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {MERMAID_THEMES[id].label}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Shape style"
+              className={selectClass}
+              value={look}
+              onChange={(e) => setLook(e.target.value as MermaidLook)}
+            >
+              {LOOKS.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.label}
                 </option>
               ))}
             </select>
