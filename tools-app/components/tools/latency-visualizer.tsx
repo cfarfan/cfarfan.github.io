@@ -111,7 +111,7 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
     const [activeView, setActiveView] = useState<'chart' | 'breakdown' | 'graph'>(() => getStored('activeView', 'chart'));
     const [zoomNodeId, setZoomNodeId] = useState<string | null>(null);
     const [renderedSvg, setRenderedSvg] = useState<string>('');
-    const graphRef = useRef<HTMLDivElement>(null);
+    const [graphError, setGraphError] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const isLarge = input.length > LARGE_INPUT_CHARS;
@@ -164,17 +164,23 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
     }, [root, zoomNodeId]);
 
     useEffect(() => {
-        if (activeView !== 'graph' || !root || graphTooLarge || !graphRef.current) return;
+        if (activeView !== 'graph' || !root || graphTooLarge) return;
+        let stale = false;
         renderMermaid(generateMermaidGraph(root, unit), 'dark')
             .then((result) => {
+                if (stale) return;
                 setRenderedSvg(result.svg);
-                if (graphRef.current) graphRef.current.innerHTML = result.svg;
+                setGraphError(false);
             })
             .catch((e) => {
+                if (stale) return;
                 console.error('Mermaid error:', e);
                 setRenderedSvg('');
-                if (graphRef.current) graphRef.current.textContent = 'Error rendering graph';
+                setGraphError(true);
             });
+        return () => {
+            stale = true;
+        };
     }, [activeView, root, unit, graphTooLarge]);
 
     const handleExportSvg = () => {
@@ -426,9 +432,9 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
                             <div className="flex-1 overflow-auto">
                                 {root ? (
                                     activeView === 'chart' && zoomedRoot ? (
-                                        <div className="p-1">{renderFlamegraph(zoomedRoot)}</div>
+                                        <div key="chart" className="p-1">{renderFlamegraph(zoomedRoot)}</div>
                                     ) : activeView === 'breakdown' ? (
-                                        <div className="font-mono text-xs space-y-2">
+                                        <div key="breakdown" className="font-mono text-xs space-y-2">
                                             <div className="grid grid-cols-[1fr_84px_84px_56px] gap-2 pb-2 border-b border-current/25 text-[10px] uppercase tracking-wider opacity-65">
                                                 <span>Function (sorted by self time)</span>
                                                 <span className="text-right">Self</span>
@@ -456,13 +462,23 @@ export const LatencyVisualizer: React.FC<LatencyVisualizerProps> = ({ tool, onBa
                                             )}
                                         </div>
                                     ) : graphTooLarge ? (
-                                        <div className="text-center opacity-60 mt-20 font-mono text-xs px-6">
+                                        <div key="graph-too-large" className="text-center opacity-60 mt-20 font-mono text-xs px-6">
                                             The graph view is for small hand-written trees. This profile has{' '}
                                             {profile?.nodeCount.toLocaleString('en-US')} frames, so use the Flamegraph or Breakdown tab.
                                         </div>
                                     ) : (
-                                        <div className="mermaid-container flex justify-center p-4">
-                                            <div ref={graphRef} className="w-full [&_svg]:block [&_svg]:mx-auto [&_svg]:max-w-full [&_svg]:h-auto" />
+                                        // The SVG goes through React (not a ref) and each view is keyed, so switching
+                                        // tabs replaces the DOM instead of reusing the node that holds the diagram.
+                                        <div key="graph" className="mermaid-container flex justify-center p-4">
+                                            {graphError ? (
+                                                <span className="font-mono text-xs opacity-60">Error rendering graph</span>
+                                            ) : (
+                                                <div
+                                                    className="w-full [&_svg]:block [&_svg]:mx-auto [&_svg]:max-w-full [&_svg]:h-auto"
+                                                    // Sanitized by Mermaid (securityLevel: 'strict').
+                                                    dangerouslySetInnerHTML={{ __html: renderedSvg }}
+                                                />
+                                            )}
                                         </div>
                                     )
                                 ) : (
