@@ -29,14 +29,15 @@
   }));
   const link = (href, key) => `<a href="${href}" target="_blank" rel="noopener">${esc(t(key))}</a>`;
   document.querySelectorAll('[data-i18n-html="foot.credit"]').forEach(e => {
-    e.innerHTML = esc(t('foot.credit', { fde: '\u0001', b75: '\u0002', sys: '\u0003', crypto: '\u0004', net: '\u0005', llm: '\u0006', meta: '\u0007' }))
+    e.innerHTML = esc(t('foot.credit', { fde: '\u0001', b75: '\u0002', sys: '\u0003', crypto: '\u0004', net: '\u0005', llm: '\u0006', meta: '\u0007', strudel: '\u0008' }))
       .replace('\u0001', link('https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap', 'foot.fdeLink'))
       .replace('\u0002', link('https://leetcode.com/problem-list/oizxjoit/', 'foot.b75Link'))
       .replace('\u0003', link('https://github.com/design-gurus/grokking-system-design', 'foot.sysLink'))
       .replace('\u0004', link('https://github.com/nakov/Practical-Cryptography-for-Developers-Book', 'foot.cryptoLink'))
       .replace('\u0005', link('https://github.com/SystemsApproach/book', 'foot.netLink'))
       .replace('\u0006', link('https://github.com/mlabonne/llm-course', 'foot.llmLink'))
-      .replace('\u0007', link('https://cs.gmu.edu/~sean/book/metaheuristics/', 'foot.metaLink'));
+      .replace('\u0007', link('https://cs.gmu.edu/~sean/book/metaheuristics/', 'foot.metaLink'))
+      .replace('\u0008', link('https://strudel.cc/workshop/getting-started/', 'foot.strudelLink'));
   });
   const sel = document.getElementById('lang');
   sel.innerHTML = LANGS.map(l => `<option value="${l.code}" ${l.code === lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
